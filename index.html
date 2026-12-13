@@ -41,7 +41,8 @@ body{font-family:var(--font,Nunito,system-ui,sans-serif);font-size:var(--fs,16px
 body.foto h2,body.foto>p:not(#msg){background:var(--card);padding:6px 12px;border-radius:12px;width:fit-content}body.foto h2:empty{display:none}
 </style></head><body>
 <aside id="nav"><b class="brand">Esan</b><input id="q" type="search" aria-label="Bilatu / Buscar" placeholder="🔍 Bilatu / Buscar"><div id="list"></div><button id="newp">＋ Nuevo lugar</button><div id="catl"></div></aside>
-<header><button id="menu" aria-label="Tableros">☰</button><b>Esan</b><select id="lang" aria-label="Hizkuntza / Idioma"><option value="eu">Euskara</option><option value="es">Español</option><option value="fr">Français</option></select>
+<header><button id="menu" aria-label="Tableros">☰</button><b>Esan</b><select id="lang" aria-label="Hizkuntza / Idioma"><option value="eu">Euskara</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
+<button id="vzb" aria-label="Elegir voz">🗣️</button>
 <button id="edit" aria-pressed="false">📷</button><button id="bgb" aria-label="Fondo de pantalla">🌓</button><button id="keys" aria-label="Claves API">🔑</button><button id="cfg" aria-label="Configuración de la app">⚙️</button></header>
 <div class="top"><div id="bar" class="row" aria-live="polite"></div><div class="row"><button id="say"></button><button id="del">⌫</button><button id="clr">🗑️</button></div></div>
 <div class="row" id="quick"></div><div class="grid" id="core"></div><section id="tab" hidden><h2 id="th"></h2><div class="row"><button id="tadd">➕ Añadir pictogramas</button><button id="trm">➖ Quitar</button><button id="tren">✏️ Cambiar nombre</button><button id="tdel">🗑️ Borrar tablero</button></div><div class="grid" id="tg"></div></section>
@@ -53,10 +54,14 @@ body.foto h2,body.foto>p:not(#msg){background:var(--card);padding:6px 12px;borde
 <div class="row"><button id="bc">Crear</button><button id="bx">Cerrar</button></div></dialog>
 <dialog id="pick"><input id="pq" type="search" aria-label="Buscar pictograma" placeholder="Buscar: agua, mesa, jugar…"><div class="grid" id="pg" style="--s:88px"></div>
 <label>O crea una tarjeta propia: palabra<input id="ow"></label><label>Foto<input id="of" type="file" accept="image/*"></label><div class="row"><button id="px">Hecho</button></div></dialog>
+<dialog id="vz"><h2>🗣️ Voz</h2><p><small>Cada idioma guarda su propia voz. Para cambiar de idioma, usa el menú de arriba.</small></p>
+<label for="vsel">Voz</label><select id="vsel"></select>
+<div class="row" style="margin-top:12px"><button id="vtry">▶ Probar</button><button id="vdl">⬇️ Descargar en este dispositivo</button></div>
+<p id="vinfo" role="status"></p><button id="vx">Cerrar</button></dialog>
 <dialog id="api"><h2>🔑 Claves API (voz)</h2>
 <p><small>La app usa la primera de la lista que tenga clave. Si falla, prueba la siguiente. Ordénalas con ▲ ▼.</small></p><div id="order"></div>
 <label for="prov">Editar proveedor</label><select id="prov"><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option><option value="groq">Groq</option><option value="agnes">Agnes</option><option value="custom">Personalizada (compatible OpenAI)</option></select>
-<p id="note"></p><label for="key">Clave API</label><input id="key" type="password" autocomplete="off"><label for="url">URL base</label><input id="url"><label for="model">Modelo de voz</label><input id="model"><label for="voice">Voz</label><input id="voice">
+<p id="note"></p><label for="key">Clave API</label><input id="key" type="password" autocomplete="off"><label for="url">URL base</label><input id="url"><label for="model">Modelo de voz</label><input id="model"><label for="voice">Voz</label><input id="voice" list="gv"><datalist id="gv"><option value="Kore"><option value="Puck"><option value="Charon"><option value="Fenrir"><option value="Aoede"><option value="Leda"><option value="Orus"><option value="Zephyr"></datalist>
 <div class="row" style="margin-top:12px"><button id="ok">Guardar y probar</button><button id="forget">Borrar clave</button></div>
 <h3>Copia de las claves</h3><p><small>El archivo contiene tus claves sin cifrar: guárdalo en un lugar privado.</small></p>
 <div class="row"><button id="kexp">Backup de APIs</button><label>Restore de APIs<input id="kimp" type="file" accept=".json"></label></div><button id="close">Cerrar</button></dialog>
@@ -86,7 +91,9 @@ const cats=[
 ['Personas','Personnes','#e0b400','👩 mamá maman,👨 papá papa,👵 abuela mamie,👴 abuelo papi,🧑‍🏫 profe maîtresse,🧑‍🤝‍🧑 amigos amis']];
 const EU={yo:'Ni','tú':'Zu',quiero:'Nahi dut',ir:'Joan','más':'Gehiago','sí':'Bai',no:'Ez',ayuda:'Laguntza',manzana:'Sagarra',pan:'Ogia',pasta:'Pasta',pollo:'Oilaskoa','plátano':'Platanoa',galleta:'Gaileta',leche:'Esnea',agua:'Ura',zumo:'Jusa',comer:'Jan',beber:'Edan',dormir:'Lo egin',jugar:'Jostatu',ver:'Ikusi',escuchar:'Entzun',parar:'Baratu',ducharme:'Dutxatu',contento:'Kontent',triste:'Triste',enfadado:'Kexu',miedo:'Beldurra',cansado:'Akitua',enfermo:'Eri',dolor:'Mina',calor:'Beroa','frío':'Hotza',casa:'Etxea',escuela:'Eskola','médico':'Medikua',parque:'Parkea','baño':'Komuna',cama:'Ohea','móvil':'Sakelakoa','televisión':'Telebista',coche:'Autoa','mamá':'Ama','papá':'Aita',abuela:'Amatxi',abuelo:'Aitatxi',profe:'Irakaslea',amigos:'Lagunak'};
 const EUC=['Janaria','Ekintzak','Emozioak','Lekuak eta gauzak','Pertsonak'];
-const T={eu:{say:'🔊 Esan',quick:['Laguntza behar dut','Min dut','Itxaron, otoi']},es:{say:'🔊 Decir',quick:['Necesito ayuda','Me duele','Espera, por favor']},fr:{say:'🔊 Dire',quick:['J’ai besoin d’aide','J’ai mal','Attends, s’il te plaît']}};
+const EN={yo:'I','tú':'you',quiero:'I want',ir:'go','más':'more','sí':'yes',no:'no',ayuda:'help',manzana:'apple',pan:'bread',pasta:'pasta',pollo:'chicken','plátano':'banana',galleta:'cookie',leche:'milk',agua:'water',zumo:'juice',comer:'eat',beber:'drink',dormir:'sleep',jugar:'play',ver:'see',escuchar:'listen',parar:'stop',ducharme:'take a shower',contento:'happy',triste:'sad',enfadado:'angry',miedo:'scared',cansado:'tired',enfermo:'sick',dolor:'pain',calor:'hot','frío':'cold',casa:'home',escuela:'school','médico':'doctor',parque:'park','baño':'toilet',cama:'bed','móvil':'phone','televisión':'TV',coche:'car','mamá':'mom','papá':'dad',abuela:'grandma',abuelo:'grandpa',profe:'teacher',amigos:'friends'};
+const ENC=['Food','Actions','Feelings','Places and things','People'];
+const T={en:{say:'🔊 Speak',quick:['I need help','It hurts','Please wait']},eu:{say:'🔊 Esan',quick:['Laguntza behar dut','Min dut','Itxaron, otoi']},es:{say:'🔊 Decir',quick:['Necesito ayuda','Me duele','Espera, por favor']},fr:{say:'🔊 Dire',quick:['J’ai besoin d’aide','J’ai mal','Attends, s’il te plaît']}};
 const P={gemini:{url:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera. Sirven las claves AQ. y las antiguas AIza.'},
 openrouter:{url:'https://openrouter.ai/api/v1',model:'google/gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera con el modelo de Gemini.'},
 groq:{url:'https://api.groq.com/openai/v1',model:'canopylabs/orpheus-v1-english',voice:'autumn',note:'Aviso: sus voces son en inglés y árabe. No sirve para euskera.'},
@@ -110,10 +117,10 @@ if(!r.ok)throw Error('Error '+r.status+' del proveedor');
 let out;if(g){const d=(await r.json()).candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;if(!d)throw Error('El proveedor no devolvió audio');out=wav(Uint8Array.from(atob(d),x=>x.charCodeAt(0)))}
 else{const b=new Uint8Array(await r.arrayBuffer());out=p=='openrouter'?wav(b):b.buffer}
 try{await box.put(id,new Response(out.slice(0)))}catch(e){}return out}
-function local(t,why){const v=window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(L));
+function local(t,why,name){const all=window.speechSynthesis?.getVoices()||[],v=all.find(v=>v.name==name&&v.lang.toLowerCase().startsWith(L))||all.find(v=>v.lang.toLowerCase().startsWith(L));
 if(!v&&L=='eu')return msg((why||'Falta la clave API.')+' Este dispositivo no tiene voz en euskera.');
 if(!window.speechSynthesis)return msg('No hay voz disponible.');
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={eu:'eu-ES',es:'es-ES',fr:'fr-FR'}[L];if(v)u.voice=v;speechSynthesis.speak(u);if(why)msg(why+' Uso la voz del dispositivo.')}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={eu:'eu-ES',es:'es-ES',fr:'fr-FR',en:'en-US'}[L];if(v)u.voice=v;speechSynthesis.speak(u);if(why)msg(why+' Uso la voz del dispositivo.')}
 // ---- Voz en euskera sin clave y en cualquier dispositivo (idea de EKI PDF) ----
 // 1) voz de Google Translate por <audio>; 2) voces Piper maider/antton (HiTZ/Aholab, CC BY 4.0) dentro del navegador
 const hasDev=()=>!!window.speechSynthesis?.getVoices().some(v=>v.lang.toLowerCase().startsWith(L));
@@ -123,50 +130,91 @@ function playUrl(u,n,timeout=15000){return new Promise((ok,ko)=>{au?.pause();con
 const w=setTimeout(()=>{a.pause();end(()=>ko(Error('tiempo')))},timeout);
 a.onerror=()=>end(()=>ko(Error('audio')));a.onended=()=>end(ok);a.onplaying=()=>clearTimeout(w);
 a.src=u;a.play().catch(e=>end(()=>ko(e)))})}
-async function online(t,n){const tl={eu:'eu',es:'es',fr:'fr'}[L];
+async function online(t,n){const tl=L;
 for(const q of pieces(t)){if(n!=turn)return;await playUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(q)}`,n)}}
 const PIPER='https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.4/+esm';
-function pw(){let mod=null,voice='',job=0;const back=new Map();
+const PV={eu:[['eu_ES-maider-medium','Maider (mujer)'],['eu_ES-antton-medium','Antton (hombre)']],
+es:[['es_ES-davefx-medium','Davefx, España (hombre)'],['es_ES-sharvard-medium','Sharvard, España'],['es_MX-claude-high','Claude, México']],
+fr:[['fr_FR-siwis-medium','Siwis (mujer)'],['fr_FR-tom-medium','Tom (hombre)'],['fr_FR-upmc-medium','UPMC']],
+en:[['en_US-hfc_female-medium','Estados Unidos (mujer)'],['en_US-hfc_male-medium','Estados Unidos (hombre)'],['en_GB-alba-medium','Alba, británica (mujer)'],['en_GB-alan-medium','Alan, británico (hombre)']]};
+function pw(){let mod=null,voice='';
+const real=self.fetch.bind(self),opfs=!!self.FileSystemFileHandle?.prototype.createWritable;
+self.fetch=async(u,o)=>{const url=String(u.url||u);if(!/huggingface|jsdelivr|cdnjs/.test(url))return real(u,o);
+let box;try{box=await caches.open('esan-voces');const hit=await box.match(url);if(hit)return hit}catch(e){}
+const r=await real(u,o);if(!r.ok)throw Error('descarga '+r.status);if(box&&!(opfs&&url.includes('huggingface')))box.put(url,r.clone()).catch(()=>{});return r};
 self.onmessage=async ev=>{const m=ev.data;try{
 if(!mod){mod=await import(m.lib);for(const v of['maider','antton'])mod.PATH_MAP['eu_ES-'+v+'-medium']='../../../../rhasspy/piper-voices/resolve/main/eu/eu_ES/'+v+'/medium/eu_ES-'+v+'-medium.onnx'}
-const id='eu_ES-'+m.name+'-medium';if(voice!==id){if(mod.TtsSession)mod.TtsSession._instance=null;voice=id}
-const blob=await mod.predict({text:m.text,voiceId:id});self.postMessage({id:m.id,blob})}catch(e){voice='';self.postMessage({id:m.id,error:String(e&&e.message||e)})}}}
-let pwk,pj=0,pq=Promise.resolve();const pm=new Map();
-function piperWav(text){if(!pwk){pwk=new Worker(URL.createObjectURL(new Blob(['('+pw.toString()+')()'],{type:'text/javascript'})));
-pwk.onmessage=e=>{const j=pm.get(e.data.id);if(!j)return;pm.delete(e.data.id);e.data.error?j.ko(Error(e.data.error)):j.ok(e.data.blob)};
-pwk.onerror=e=>{try{e.preventDefault()}catch(x){}const js=[...pm.values()];pm.clear();pwk=null;js.forEach(j=>j.ko(Error('worker')))}}
-const job=pq.then(()=>new Promise((ok,ko)=>{const id=++pj;pm.set(id,{ok,ko});pwk.postMessage({id,lib:PIPER,name:conf.piper||'maider',text})}));pq=job.catch(()=>{});return job}
-async function piper(t,n){if(L!='eu')throw Error('solo euskera');msg('Preparando la voz en euskera (la primera vez tarda)…');
-try{navigator.storage?.persist?.()}catch(e){}
-const blob=await piperWav(t);if(n!=turn)return;msg('');const u=URL.createObjectURL(blob);try{await playUrl(u,n,60000)}finally{URL.revokeObjectURL(u)}}
+if(voice!==m.voice){if(mod.TtsSession)mod.TtsSession._instance=null;voice=m.voice}
+const blob=await mod.predict({text:m.text,voiceId:m.voice},p=>{if(p.total&&p.url.endsWith('.onnx'))self.postMessage({id:m.id,pct:Math.round(p.loaded*100/p.total)})});
+self.postMessage({id:m.id,blob})}catch(e){voice='';if(mod?.TtsSession)mod.TtsSession._instance=null;self.postMessage({id:m.id,error:String(e&&e.message||e)})}}}
+let pwk,pj=0,pq=Promise.resolve(),warm='',downloading=false;const pm=new Map();
+let choice=store('esanVoz',{}),saved=store('esanPiper',[]);
+function piperWav(text,voice,progress){if(!pwk){pwk=new Worker(URL.createObjectURL(new Blob(['('+pw.toString()+')()'],{type:'text/javascript'})));
+pwk.onmessage=e=>{const j=pm.get(e.data.id);if(!j)return;if('pct'in e.data)return j.progress?.(e.data.pct);pm.delete(e.data.id);e.data.error?j.ko(Error(e.data.error)):j.ok(e.data.blob)};
+pwk.onerror=e=>{try{e.preventDefault()}catch(x){}const js=[...pm.values()];pm.clear();pwk=null;warm='';js.forEach(j=>j.ko(Error('worker')))}}
+const job=pq.then(()=>new Promise((ok,ko)=>{const id=++pj;pm.set(id,{ok,ko,progress});pwk.postMessage({id,lib:PIPER,voice,text})}));pq=job.catch(()=>{});
+return job.then(b=>{warm=voice;if(!saved.includes(voice)){saved.push(voice);put('esanPiper',saved)}return b})}
+async function play(buf,n){const audio=await ctx.decodeAudioData(buf);if(n!=turn)return;playing=ctx.createBufferSource();playing.buffer=audio;playing.connect(ctx.destination);playing.start()}
+async function piper(t,voice,n){const key='voz/piper/'+encodeURIComponent(voice+'|'+t);let box;
+try{box=await caches.open('dilo-voz');const hit=await box.match(key);if(hit)return play(await hit.arrayBuffer(),n)}catch(e){}
+if(downloading)throw Error('descargando');
+if(warm!=voice)msg(saved.includes(voice)?'Cargando la voz…':'Descargando la voz (solo la primera vez)…');
+const blob=await piperWav(t,voice);try{await box.put(key,new Response(blob))}catch(e){}
+if(n!=turn)return;msg('');await play(await blob.arrayBuffer(),n)}
 let turn=0,playing;
 async function speak(t,only){if(!t)return;const n=++turn;
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
-try{playing?.stop()}catch(e){}try{au?.pause()}catch(e){}
-let why;for(const p of only?[only]:conf.order){const c=settings(p);if(!c.key||!c.model||/orpheus/.test(c.model))continue;
-try{const audio=await ctx.decodeAudioData(await ai(t,p,c));if(n!=turn)return;playing=ctx.createBufferSource();playing.buffer=audio;playing.connect(ctx.destination);playing.start();return}
+try{playing?.stop()}catch(e){}try{au?.pause()}catch(e){}window.speechSynthesis?.cancel();
+const sel=only?'api':choice[L]||'auto';let why;
+if(sel.startsWith('d:'))return local(t,'',sel.slice(2));
+if(sel.startsWith('p:')){try{await piper(t,sel.slice(2),n);return}catch(e){if(n!=turn)return;why='La voz elegida no está disponible ahora.'}}
+else for(const p of only?[only]:conf.order){const c=settings(p);if(!c.key||!c.model||(/orpheus/.test(c.model)&&L!='en'))continue;
+try{await play(await ai(t,p,c),n);return}
 catch(e){why=p+': '+(e.message.startsWith('Error')?e.message:'no respondió')+'.'}}
 if(n!=turn)return;
+const mine=PV[L].find(v=>saved.includes(v[0]));
+if(mine){try{await piper(t,mine[0],n);return}catch(e){if(n!=turn)return}}
 if(L=='eu'||!hasDev()){try{await online(t,n);return}catch(e){if(n!=turn)return}
-try{await piper(t,n);return}catch(e){if(n!=turn)return}}
+try{await piper(t,PV[L][0][0],n);return}catch(e){if(n!=turn)return}}
 local(t,why)}
+// ---- Selector de voz ----
+function voices(){const o=(v,t)=>new Option(t,v),grp=(label,list)=>{const g=document.createElement('optgroup');g.label=label;g.append(...list);return g};
+const dev=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.toLowerCase().startsWith(L));
+$('vsel').replaceChildren(o('auto','Automática (IA si hay clave)'),
+grp('Voces descargables (sin conexión)',PV[L].map(([id,name])=>o('p:'+id,(saved.includes(id)?'✅ ':'⬇️ ')+name))),
+...(dev.length?[grp('Voces de este dispositivo',dev.map(v=>o('d:'+v.name,v.name+' ('+v.lang+')')))]:[]));
+$('vsel').value=choice[L]||'auto';if(!$('vsel').value)$('vsel').value='auto';vstate()}
+function vstate(){const v=$('vsel').value,id=v.slice(2),p=v.startsWith('p:');$('vdl').hidden=!p;$('vdl').disabled=downloading||saved.includes(id);
+$('vdl').textContent=saved.includes(id)?'✅ Descargada':'⬇️ Descargar en este dispositivo'}
+$('vzb').onclick=()=>{$('vinfo').textContent='';voices();$('vz').showModal()};$('vx').onclick=()=>$('vz').close();
+$('vsel').onchange=()=>{choice[L]=$('vsel').value;put('esanVoz',choice);vstate()};
+$('vtry').onclick=()=>speak({eu:'Kaixo, hau nire ahotsa da',es:'Hola, esta es mi voz',fr:'Bonjour, voici ma voix',en:'Hello, this is my voice'}[L]);
+$('vdl').onclick=async()=>{const id=$('vsel').value.slice(2);choice[L]='p:'+id;put('esanVoz',choice);downloading=true;vstate();
+$('vinfo').textContent='Descargando… no cierres la app.';
+try{try{await navigator.storage?.persist?.()}catch(e){}
+await piperWav('a',id,x=>$('vinfo').textContent='Descargando: '+x+' %');$('vinfo').textContent='Voz guardada en este dispositivo.'}
+catch(e){$('vinfo').textContent='No se pudo descargar. Comprueba la conexión y el espacio libre. ('+e.message+')'}
+downloading=false;voices()};
+window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if($('vz').open)voices()});
+// al abrir la app, deja cargada la voz ya descargada
+function warmUp(){const v=choice[L];if(v?.startsWith('p:')&&saved.includes(v.slice(2)))piperWav('a',v.slice(2)).catch(()=>{})}
 function pic(c){const k=photos[c.id]||c.img||(c.n?`img/${c.n}.webp`:PIC[c.id]&&`img/${PIC[c.id]}.webp`);const i=document.createElement(k?'img':'i');if(k){i.src=k;i.alt='';i.loading='lazy'}else i.textContent=c.e;return i}
 function cell(c,tag){const b=document.createElement(tag);b.append(pic(c),c.w);return b}
 function tile(c){const base=c.w;c={...c,w:words[wk(c)]||base,base};const b=cell(c,'button');b.className='tile';b.style.setProperty('--c',c.c);
 if(photos[c.id]&&c.e){const s=document.createElement('small');s.textContent=c.e;b.append(s)}
 b.onclick=()=>{if(editing){target=c;$('phw').textContent=c.w;$('nw').value=c.w;$('file').value='';$('ph').showModal()}else{sent.push(c);bar();speak(c.w)}};return b}
 const bar=()=>$('bar').replaceChildren(...sent.map(c=>cell(c,'span')));
-const word=a=>({id:a[1],e:a[0],w:L=='eu'?EU[a[1]]:a[L=='es'?1:2],c:a[3]});
+const word=a=>({id:a[1],e:a[0],w:L=='eu'?EU[a[1]]:L=='en'?EN[a[1]]:a[L=='es'?1:2],c:a[3]});
 const chip=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
 function draw(){document.documentElement.lang=L;$('lang').value=L;$('say').textContent=T[L].say;
 document.body.classList.toggle('editing',editing);$('edit').textContent=editing?'✅':'📷';$('edit').setAttribute('aria-pressed',editing);$('edit').setAttribute('aria-label','Cambiar fotos');$('cfg').setAttribute('aria-label','Ajustes de voz IA');
 $('quick').replaceChildren(...T[L].quick.map(q=>chip(q,()=>speak(q))));
 $('core').replaceChildren(...core.map(a=>tile(word(a))));
-$('cats').replaceChildren(...cats.map((c,i)=>{const b=chip(L=='eu'?EUC[i]:c[L=='es'?0:1],()=>{cur=i;draw()});b.className=i==cur?'on':'';return b}));
+$('cats').replaceChildren(...cats.map((c,i)=>{const b=chip(L=='eu'?EUC[i]:L=='en'?ENC[i]:c[L=='es'?0:1],()=>{cur=i;draw()});b.className=i==cur?'on':'';return b}));
 $('board').replaceChildren(...cats[cur][3].split(',').map(x=>{const[e,es,fr]=x.split(' ');return tile(word([e,es,fr.replace('_',' '),cats[cur][2]]))}));tabView();menu();library()}
 $('say').onclick=()=>speak(sent.map(c=>c.w).join(' '));
 $('del').onclick=()=>{sent.pop();bar()};$('clr').onclick=()=>{sent=[];bar()};
-$('lang').onchange=e=>{L=e.target.value;sent=[];bar();put('diloL2',L);draw()};
+$('lang').onchange=e=>{L=e.target.value;sent=[];bar();put('diloL2',L);draw();warmUp()};
 $('edit').onclick=()=>{editing=!editing;if(editing)msg('Toca una tarjeta para cambiar su foto.');draw()};
 function form(){const p=$('prov').value,c=settings(p);for(const k of['key','url','model','voice'])$(k).value=c[k];$('note').textContent=c.note;$('url').readOnly=p!='custom'}
 const read=()=>{const p=$('prov').value;conf.all[p]={key:$('key').value.trim(),url:P[p].url||$('url').value.trim(),model:$('model').value.trim(),voice:$('voice').value.trim()};const ok=put('diloA',conf);order();return ok};
@@ -174,7 +222,7 @@ const move=(i,d)=>{const o=conf.order,j=i+d;if(j<0||j>=o.length)return;[o[i],o[j
 function order(){$('order').replaceChildren(...conf.order.map((p,i)=>{const r=document.createElement('div');r.append(chip(`${i+1}. ${p}${settings(p).key?' ✓':''}`,()=>{$('prov').value=p;form()}),chip('▲',()=>move(i,-1)),chip('▼',()=>move(i,1)));return r}))}
 const save=(name,data)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name;a.click()};
 $('keys').onclick=()=>{$('prov').value=conf.order[0];form();order();$('api').showModal()};$('prov').onchange=form;
-$('ok').onclick=()=>{if(read())speak({eu:'Kaixo',es:'Hola',fr:'Bonjour'}[L],$('prov').value)};
+$('ok').onclick=()=>{if(read())speak({eu:'Kaixo',es:'Hola',fr:'Bonjour',en:'Hello'}[L],$('prov').value)};
 $('forget').onclick=()=>{$('key').value='';read();msg('Clave borrada.')};
 $('kexp').onclick=()=>save('esan-apis.json',{esanApi:conf});
 $('kimp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text()).esanApi;if(!d||typeof d.all!='object'||!Array.isArray(d.order))throw 0;
@@ -210,8 +258,8 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());const ph=d.photos||d;if(!Object.values(ph).every(v=>String(v).startsWith('data:image/')))throw 0;if(d.boards){if(!d.boards.every(b=>b.id&&Array.isArray(b.cards)))throw 0;boards=d.boards;saveT()}photos=ph;if(d.look){look=d.look;put('esanBg',look);wall=String(d.wall||'').startsWith('data:image/jpeg;base64,')&&!/[)\s"']/.test(d.wall.slice(23))?d.wall:'';put('esanWall',wall);paint()}if(d.words){words=d.words;put('esanW',words)}put('diloF',photos);draw();msg('Copia restaurada.')}catch(x){msg('La copia no es válida.')}};
 let adult=false;
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lw=x=>words[x[0]+'|'+L]||x[L=='es'?1:L=='fr'?2:3];
-function library(){const i=L=='es'?0:L=='fr'?1:2,q=plain($('q').value.trim()),g=now?.startsWith('c:')?LIB[+now.slice(2)]:null,show=!!(q||g);
+const lw=x=>words[x[0]+'|'+L]||x[L=='fr'?2:L=='eu'?3:1];
+function library(){const i=L=='fr'?1:L=='eu'?2:0,q=plain($('q').value.trim()),g=now?.startsWith('c:')?LIB[+now.slice(2)]:null,show=!!(q||g);
 $('main').hidden=show||!!now;$('libh').hidden=$('lib').hidden=!show;$('tab').hidden=!!q||!tab();
 if(!show)return $('lib').replaceChildren();
 const list=(q?LIB.flatMap(g=>g.items):g.items).filter(x=>(adult||!x[4])&&(!q||plain(lw(x)).includes(q))).sort((a,b)=>lw(a).localeCompare(lw(b),L));
@@ -224,21 +272,21 @@ for(let n=0;n<all.length;n+=50){await box.addAll(all.slice(n,n+50));msg(Math.min
 let boards=store('esanT',[]),now=null,removing=false,sure=false;
 if(!store('esanSeed',0)){for(const p of PLACES){const b=boards.find(b=>b.id==p.id);if(!b)boards.push(structuredClone(p));else if(!b.cards.length)b.cards=[...p.cards]}put('esanT',boards);put('esanSeed',1)}
 const BY=new Map(LIB.flatMap(g=>g.items).map(x=>[x[0],x]));
-const nm=(b,g)=>b.def?b.def[(L=='es'?1:L=='eu'?3:5)+(g?0:1)]:g?b.group:b.name;
+const nm=(b,g)=>b.def?b.def[(L=='eu'?3:L=='fr'?5:1)+(g?0:1)]:g?b.group:b.name;
 const saveT=()=>{put('esanT',boards);menu()};
 const tab=()=>boards.find(b=>b.id==now);
 function tabView(){const b=tab();$('tab').hidden=!b;if(!b)return;
 $('th').textContent=[nm(b,1),nm(b)].filter(Boolean).join(' › ');$('trm').textContent=removing?'✅ Terminar de quitar':'➖ Quitar';$('tdel').textContent=sure?'Pulsa otra vez para borrar':'🗑️ Borrar tablero';
 $('tg').replaceChildren(...b.cards.map((k,i)=>{const x=BY.get(k);const t=tile(x?{id:'a'+k,n:k,w:lw(x),c:'#5146e5'}:{id:k.id,img:k.img,w:k.w,c:'#7a5cc4'});if(removing)t.onclick=()=>{b.cards.splice(i,1);saveT();tabView()};return t}))}
 const open_=id=>{now=id;removing=sure=false;$('q').value='';$('nav').classList.remove('open');if($('side').open)$('side').close();tabView();menu();library();window.scrollTo?.(0,0)};
-function menu(){const i=L=='es'?0:L=='fr'?1:2;
+function menu(){const i=L=='fr'?1:L=='eu'?2:0;
 const item=(t,id,img,n)=>{const b=chip('',()=>open_(id));b.className=now==id?'on':'';if(img){const m=document.createElement('img');m.src=`img/${img}.webp`;m.alt='';m.loading='lazy';b.append(m)}
 const x=document.createElement('span');x.textContent=t;const c=document.createElement('small');c.textContent=n??'';b.append(x,c);return b};
 const head=t=>{const h=document.createElement('h3');h.textContent=t;return h};
 const groups={};boards.forEach(b=>(groups[nm(b,1)||'']??=[]).push(b));
-$('list').replaceChildren(item({eu:'🏠 Hasiera',es:'🏠 Principal',fr:'🏠 Accueil'}[L],null),head({eu:'Lekuak',es:'Lugares',fr:'Lieux'}[L]),
+$('list').replaceChildren(item({eu:'🏠 Hasiera',es:'🏠 Principal',fr:'🏠 Accueil',en:'🏠 Home'}[L],null),head({eu:'Lekuak',es:'Lugares',fr:'Lieux',en:'Places'}[L]),
 ...Object.entries(groups).flatMap(([g,l])=>[...(g?[head('🏫 '+g)]:[]),...l.map(b=>item((g?'↳ ':'')+nm(b),b.id,typeof b.cards[0]=='number'?b.cards[0]:null,b.cards.length))]));
-$('catl').replaceChildren(head({eu:'Kategoriak',es:'Categorías',fr:'Catégories'}[L]),...LIB.map((g,n)=>[g,n,g.items.filter(x=>adult||!x[4])]).filter(a=>a[2].length)
+$('catl').replaceChildren(head({eu:'Kategoriak',es:'Categorías',fr:'Catégories',en:'Categories'}[L]),...LIB.map((g,n)=>[g,n,g.items.filter(x=>adult||!x[4])]).filter(a=>a[2].length)
 .sort((a,b)=>(a[0].n[0]=='Sin clasificar')-(b[0].n[0]=='Sin clasificar')||a[0].n[i].localeCompare(b[0].n[i],L)).map(([g,n,l])=>item(g.n[i],'c:'+n,l[0][0],l.length)));
 $('groups').replaceChildren(...[...new Set(boards.map(b=>nm(b,1)).filter(Boolean))].map(g=>new Option(g)))}
 $('menu').onclick=()=>$('nav').classList.toggle('open');$('newp').onclick=()=>$('side').showModal();$('bx').onclick=()=>$('side').close();
@@ -253,6 +301,6 @@ $('pg').replaceChildren(...found.map(x=>{const t=tile({id:'a'+x[0],n:x[0],w:lw(x
 $('tadd').onclick=()=>{$('pq').value='';results();$('pick').showModal()};$('pq').oninput=results;$('px').onclick=()=>$('pick').close();
 const square=async f=>{const bm=await createImageBitmap(f),cv=document.createElement('canvas'),m=Math.min(bm.width,bm.height);cv.width=cv.height=240;cv.getContext('2d').drawImage(bm,(bm.width-m)/2,(bm.height-m)/2,m,m,0,0,240,240);return cv.toDataURL('image/jpeg',.8)};
 $('of').onchange=async()=>{const w=$('ow').value.trim();if(!w){$('of').value='';return msg('Escribe primero la palabra.')}try{tab().cards.push({id:'o'+Date.now(),w,img:await square($('of').files[0])});saveT();tabView();$('ow').value=$('of').value='';msg('Tarjeta añadida.')}catch(e){msg('No se pudo leer la foto.')}};
-draw();
+draw();warmUp();
 if('serviceWorker'in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
