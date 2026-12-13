@@ -1,0 +1,230 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esan: comunicador con pictogramas</title>
+<meta name="claude:search" content="Comunicador CAA de prueba en euskara, español y francés. Se tocan pictogramas para formar una frase y oírla en voz alta. Incluye frases rápidas, cambio de pictogramas por fotos y voz con IA.">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4fb;--card:#fff;--ink:#1b1d36;--mute:#e3e5f3;--acc:#5146e5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1020;--card:#1b1d33;--ink:#f2f2fb;--mute:#2c2f4d;--acc:#7b72ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1020;--card:#1b1d33;--ink:#f2f2fb;--mute:#2c2f4d;--acc:#7b72ff}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1000px;padding:12px;background:var(--bg);color:var(--ink);font:600 16px/1.3 Nunito,system-ui,sans-serif}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mute);border-radius:14px;padding:10px 14px;min-height:48px;max-width:100%}
+button{cursor:pointer}button:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;gap:8px;align-items:center;margin-bottom:10px}header b{flex:1;font-size:26px;font-weight:800;color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.top{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:var(--bg);padding:4px 0}
+#bar{min-height:96px;background:var(--card);border-radius:22px;padding:10px;box-shadow:0 8px 24px #2222660f;margin-bottom:8px}
+#bar span{text-align:center;font-size:13px;min-width:56px}#bar i{display:block;font-size:40px;font-style:normal}
+#say{flex:1;background:var(--acc);border:0;color:#fff;font-weight:800;font-size:20px}
+#cats button{border-radius:99px}#cats .on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--s,112px),1fr));gap:10px;margin-bottom:14px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;padding:6px;border:0;border-bottom:5px solid var(--c);border-radius:22px;background:color-mix(in srgb,var(--c) 15%,var(--card));font-weight:800;overflow-wrap:anywhere}
+.tile i{font-style:normal;font-size:calc(var(--s,112px)*.44);line-height:1.1}
+.tile img{width:68%;height:62%;object-fit:cover;border-radius:14px}.tile small{position:absolute;top:5px;right:8px;font-size:20px}
+#bar img{display:block;width:48px;height:48px;object-fit:cover;border-radius:10px;margin:auto}
+.editing .tile{outline:3px dashed var(--acc)}
+dialog{width:min(440px,94vw);border:0;border-radius:24px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog label{display:block;margin:10px 0 4px}dialog select,dialog input{width:100%}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px;border-radius:14px;text-align:center}#msg:empty{display:none}
+#side{margin:0 auto 0 0;height:100%;max-height:100%;width:min(320px,86vw);border-radius:0 24px 24px 0}#list button{display:block;width:100%;text-align:left;margin-bottom:6px}#list .on{background:var(--acc);color:#fff}#pick{width:min(640px,96vw)}[hidden]{display:none!important}
+body{max-width:none}
+#nav{position:fixed;top:0;bottom:0;left:0;z-index:5;width:270px;overflow-y:auto;background:var(--card);border-right:1px solid var(--mute);padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-100%);transition:transform .2s}
+#nav.open{transform:none}.brand{display:block;font-size:26px;color:var(--acc);margin-bottom:10px}#nav input,#newp{width:100%}
+#nav h3{font-size:13px;text-transform:uppercase;opacity:.65;margin:16px 6px 6px}
+#list button,#catl button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;margin:0 0 2px;padding:6px 10px}
+#nav button.on{background:var(--acc);color:#fff}#nav button img{width:30px;height:30px;border-radius:6px;background:#fff}#nav button span{flex:1}#nav button small{opacity:.7}
+@media(min-width:800px){#nav{transform:none}body{padding-left:286px}#menu{display:none}header b{visibility:hidden}}
+.tile{content-visibility:auto}
+img{filter:brightness(var(--dim,1))}h3{margin:18px 0 8px}#order div{display:flex;gap:6px;margin-bottom:6px}#order button:first-child{flex:1;text-align:left}
+body{font-family:var(--font,Nunito,system-ui,sans-serif);font-size:var(--fs,16px);min-height:100vh}body.caps{text-transform:uppercase}body.caps button,body.caps select{text-transform:uppercase}body.caps #key,body.caps #url,body.caps #model,body.caps #voice{text-transform:none}
+body.foto h2,body.foto>p:not(#msg){background:var(--card);padding:6px 12px;border-radius:12px;width:fit-content}body.foto h2:empty{display:none}
+</style></head><body>
+<aside id="nav"><b class="brand">Esan</b><input id="q" type="search" aria-label="Bilatu / Buscar" placeholder="🔍 Bilatu / Buscar"><div id="list"></div><button id="newp">＋ Nuevo lugar</button><div id="catl"></div></aside>
+<header><button id="menu" aria-label="Tableros">☰</button><b>Esan</b><select id="lang" aria-label="Hizkuntza / Idioma"><option value="eu">Euskara</option><option value="es">Español</option><option value="fr">Français</option></select>
+<button id="edit" aria-pressed="false">📷</button><button id="bgb" aria-label="Fondo de pantalla">🌓</button><button id="keys" aria-label="Claves API">🔑</button><button id="cfg" aria-label="Configuración de la app">⚙️</button></header>
+<div class="top"><div id="bar" class="row" aria-live="polite"></div><div class="row"><button id="say"></button><button id="del">⌫</button><button id="clr">🗑️</button></div></div>
+<div class="row" id="quick"></div><div class="grid" id="core"></div><section id="tab" hidden><h2 id="th"></h2><div class="row"><button id="tadd">➕ Añadir pictogramas</button><button id="trm">➖ Quitar</button><button id="tren">✏️ Cambiar nombre</button><button id="tdel">🗑️ Borrar tablero</button></div><div class="grid" id="tg"></div></section>
+<div id="main"><nav class="row" id="cats"></nav><div class="grid" id="board"></div></div>
+<h2 id="libh"></h2><div class="grid" id="lib"></div>
+<p><small>Pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). Propiedad: Gobierno de Aragón. Licencia: CC BY-NC-SA.</small></p>
+<p id="msg" role="status"></p>
+<dialog id="side"><h2>Nuevo lugar</h2><label>Nuevo lugar<input id="bn"></label><label>Dentro de (opcional, p. ej. Escuela)<input id="bg" list="groups"></label><datalist id="groups"></datalist>
+<div class="row"><button id="bc">Crear</button><button id="bx">Cerrar</button></div></dialog>
+<dialog id="pick"><input id="pq" type="search" aria-label="Buscar pictograma" placeholder="Buscar: agua, mesa, jugar…"><div class="grid" id="pg" style="--s:88px"></div>
+<label>O crea una tarjeta propia: palabra<input id="ow"></label><label>Foto<input id="of" type="file" accept="image/*"></label><div class="row"><button id="px">Hecho</button></div></dialog>
+<dialog id="api"><h2>🔑 Claves API (voz)</h2>
+<p><small>La app usa la primera de la lista que tenga clave. Si falla, prueba la siguiente. Ordénalas con ▲ ▼.</small></p><div id="order"></div>
+<label for="prov">Editar proveedor</label><select id="prov"><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option><option value="groq">Groq</option><option value="agnes">Agnes</option><option value="custom">Personalizada (compatible OpenAI)</option></select>
+<p id="note"></p><label for="key">Clave API</label><input id="key" type="password" autocomplete="off"><label for="url">URL base</label><input id="url"><label for="model">Modelo de voz</label><input id="model"><label for="voice">Voz</label><input id="voice">
+<div class="row" style="margin-top:12px"><button id="ok">Guardar y probar</button><button id="forget">Borrar clave</button></div>
+<h3>Copia de las claves</h3><p><small>El archivo contiene tus claves sin cifrar: guárdalo en un lugar privado.</small></p>
+<div class="row"><button id="kexp">Backup de APIs</button><label>Restore de APIs<input id="kimp" type="file" accept=".json"></label></div><button id="close">Cerrar</button></dialog>
+<dialog id="app"><h2>⚙️ Configuración de la app</h2>
+<h3>Sin conexión</h3><button id="off">Guardar todos los pictogramas sin conexión</button>
+<h3>Copia de fotos, tableros y palabras</h3><div class="row"><button id="exp">Descargar copia</button><label>Restaurar copia<input id="imp" type="file" accept=".json"></label></div>
+<h3>Contenido</h3><label><input id="adult" type="checkbox" style="width:auto;min-height:0"> Mostrar contenido sensible (sexualidad)</label><p><button id="appx">Cerrar</button></p></dialog>
+<dialog id="bgd"><h2>🌓 Fondo de pantalla</h2><div class="row"><button id="bn0">Actual</button><button id="bk">Negro</button></div>
+<label>Personalizado<input id="bc0" type="color" value="#2b2b33"></label><label>Tipo de letra<select id="font"><option value="">Nunito (actual)</option><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="'Atkinson Hyperlegible',Verdana,sans-serif">Atkinson (alta legibilidad)</option><option value="'Comic Sans MS','Comic Neue',cursive">Comic Sans</option><option value="Georgia,serif">Georgia</option></select></label>
+<label>Color de letra<input id="ink" type="color" value="#1b1d36"></label><button id="inkx">Color de letra automático</button>
+<label>Tamaño de letra<input id="fs" type="range" min="14" max="24" step="1"></label>
+<label><input id="caps" type="checkbox" style="width:auto;min-height:0"> Letras MAYÚSCULAS</label>
+<label>Foto de fondo<input id="bgf" type="file" accept="image/*"></label><label>Suavizar la foto<input id="veil" type="range" min="0" max="0.9" step="0.05"></label><button id="bgfx">Quitar la foto</button>
+<label>Brillo de los pictogramas<input id="dim" type="range" min="0.35" max="1" step="0.05"></label><button id="bgx">Cerrar</button></dialog>
+<dialog id="ph"><b id="phw"></b><p>Elige una foto que represente lo mismo. La palabra y su posición no cambian.</p>
+<input id="file" type="file" accept="image/*"><label>Palabra (en el idioma actual)<input id="nw"></label><button id="sw">Guardar palabra</button><div class="row" style="margin-top:12px"><button id="orig">Volver al pictograma</button><button id="phx">Cerrar</button></div></dialog>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// [emoji, español, francés, color]; euskera en EU
+const core=[['🙋','yo','je','#e0b400'],['👉','tú','tu','#e0b400'],['🙏','quiero','je veux','#2e9e4f'],['➡️','ir','aller','#2e9e4f'],['➕','más','encore','#2478c8'],['✅','sí','oui','#c43d8f'],['❌','no','non','#d6362b'],['🆘','ayuda','aide','#d6362b']];
+const cats=[
+['Comida','Manger','#e8780c','🍎 manzana pomme,🍞 pan pain,🍝 pasta pâtes,🍗 pollo poulet,🍌 plátano banane,🍪 galleta biscuit,🥛 leche lait,💧 agua eau,🧃 zumo jus'],
+['Acciones','Actions','#2e9e4f','🍽️ comer manger,🥤 beber boire,😴 dormir dormir,🎲 jugar jouer,👀 ver voir,👂 escuchar écouter,✋ parar arrêter,🚿 ducharme me_doucher'],
+['Emociones','Émotions','#2478c8','😀 contento content,😢 triste triste,😠 enfadado fâché,😨 miedo peur,😫 cansado fatigué,🤒 enfermo malade,🤕 dolor mal,🥵 calor chaud,🥶 frío froid'],
+['Lugares y cosas','Lieux et objets','#e8780c','🏠 casa maison,🏫 escuela école,🏥 médico médecin,🌳 parque parc,🚽 baño toilettes,🛏️ cama lit,📱 móvil téléphone,📺 televisión télé,🚗 coche voiture'],
+['Personas','Personnes','#e0b400','👩 mamá maman,👨 papá papa,👵 abuela mamie,👴 abuelo papi,🧑‍🏫 profe maîtresse,🧑‍🤝‍🧑 amigos amis']];
+const EU={yo:'Ni','tú':'Zu',quiero:'Nahi dut',ir:'Joan','más':'Gehiago','sí':'Bai',no:'Ez',ayuda:'Laguntza',manzana:'Sagarra',pan:'Ogia',pasta:'Pasta',pollo:'Oilaskoa','plátano':'Platanoa',galleta:'Gaileta',leche:'Esnea',agua:'Ura',zumo:'Jusa',comer:'Jan',beber:'Edan',dormir:'Lo egin',jugar:'Jostatu',ver:'Ikusi',escuchar:'Entzun',parar:'Baratu',ducharme:'Dutxatu',contento:'Kontent',triste:'Triste',enfadado:'Kexu',miedo:'Beldurra',cansado:'Akitua',enfermo:'Eri',dolor:'Mina',calor:'Beroa','frío':'Hotza',casa:'Etxea',escuela:'Eskola','médico':'Medikua',parque:'Parkea','baño':'Komuna',cama:'Ohea','móvil':'Sakelakoa','televisión':'Telebista',coche:'Autoa','mamá':'Ama','papá':'Aita',abuela:'Amatxi',abuelo:'Aitatxi',profe:'Irakaslea',amigos:'Lagunak'};
+const EUC=['Janaria','Ekintzak','Emozioak','Lekuak eta gauzak','Pertsonak'];
+const T={eu:{say:'🔊 Esan',quick:['Laguntza behar dut','Min dut','Itxaron, otoi']},es:{say:'🔊 Decir',quick:['Necesito ayuda','Me duele','Espera, por favor']},fr:{say:'🔊 Dire',quick:['J’ai besoin d’aide','J’ai mal','Attends, s’il te plaît']}};
+const P={gemini:{url:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera. Sirven las claves AQ. y las antiguas AIza.'},
+openrouter:{url:'https://openrouter.ai/api/v1',model:'google/gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera con el modelo de Gemini.'},
+groq:{url:'https://api.groq.com/openai/v1',model:'canopylabs/orpheus-v1-english',voice:'autumn',note:'Aviso: sus voces son en inglés y árabe. No sirve para euskera.'},
+agnes:{url:'https://apihub.agnes-ai.com/v1',model:'',voice:'',note:'Aviso: no he encontrado un modelo de voz documentado en Agnes.'},
+custom:{url:'',model:'',voice:'',note:'La URL debe admitir /audio/speech y permitir llamadas desde el navegador.'}};
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let L=store('diloL2','eu'),cur=0,sent=[],photos=store('diloF',{}),conf=store('diloA',{prov:'gemini',all:{}}),editing=false,target,ctx;
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){msg('No se pudo guardar en este dispositivo.');return false}};
+const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('msg').textContent='',6000)};
+const settings=p=>({...P[p],key:'',...conf.all[p],url:P[p].url||conf.all[p]?.url||''});
+const IDS=Object.keys(P);conf.order??=[conf.prov,...IDS.filter(p=>p!=conf.prov)];
+let words=store('esanW',{});const wk=c=>(c.n||PIC[c.id]||c.id)+'|'+L;
+function wav(buf){if(new TextDecoder().decode(buf.slice(0,4))=='RIFF')return buf.buffer;const h=new DataView(new ArrayBuffer(44+buf.length)),w=(o,t)=>[...t].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+w(0,'RIFF');h.setUint32(4,36+buf.length,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,24000,true);h.setUint32(28,48000,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,buf.length,true);new Uint8Array(h.buffer).set(buf,44);return h.buffer}
+async function ai(text,p,c){const id='voz/'+encodeURIComponent([p,c.url,c.model,c.voice,text].join('|'));let box;
+try{box=await caches.open('dilo-voz');const hit=await box.match(id);if(hit)return hit.arrayBuffer()}catch(e){}
+const g=p=='gemini',r=await fetch(g?`${c.url}/models/${c.model}:generateContent`:c.url.replace(/\/$/,'')+'/audio/speech',{method:'POST',signal:AbortSignal.timeout(15000),
+headers:{'Content-Type':'application/json',...(g?{'x-goog-api-key':c.key}:{Authorization:'Bearer '+c.key})},
+body:JSON.stringify(g?{contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:c.voice}}}}}:{model:c.model,input:text,voice:c.voice,response_format:p=='openrouter'?'pcm':'wav'})});
+if(!r.ok)throw Error('Error '+r.status+' del proveedor');
+let out;if(g){const d=(await r.json()).candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;if(!d)throw Error('El proveedor no devolvió audio');out=wav(Uint8Array.from(atob(d),x=>x.charCodeAt(0)))}
+else{const b=new Uint8Array(await r.arrayBuffer());out=p=='openrouter'?wav(b):b.buffer}
+try{await box.put(id,new Response(out.slice(0)))}catch(e){}return out}
+function local(t,why){const v=window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(L));
+if(!v&&L=='eu')return msg((why||'Falta la clave API.')+' Este dispositivo no tiene voz en euskera.');
+if(!window.speechSynthesis)return msg('No hay voz disponible.');
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={eu:'eu-ES',es:'es-ES',fr:'fr-FR'}[L];if(v)u.voice=v;speechSynthesis.speak(u);if(why)msg(why+' Uso la voz del dispositivo.')}
+let turn=0,playing;
+async function speak(t,only){if(!t)return;const n=++turn;
+try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+try{playing?.stop()}catch(e){}
+let why;for(const p of only?[only]:conf.order){const c=settings(p);if(!c.key||!c.model||/orpheus/.test(c.model))continue;
+try{const audio=await ctx.decodeAudioData(await ai(t,p,c));if(n!=turn)return;playing=ctx.createBufferSource();playing.buffer=audio;playing.connect(ctx.destination);playing.start();return}
+catch(e){why=p+': '+(e.message.startsWith('Error')?e.message:'no respondió')+'.'}}
+if(n==turn)local(t,why)}
+function pic(c){const k=photos[c.id]||c.img||(c.n?`img/${c.n}.webp`:PIC[c.id]&&`img/${PIC[c.id]}.webp`);const i=document.createElement(k?'img':'i');if(k){i.src=k;i.alt='';i.loading='lazy'}else i.textContent=c.e;return i}
+function cell(c,tag){const b=document.createElement(tag);b.append(pic(c),c.w);return b}
+function tile(c){const base=c.w;c={...c,w:words[wk(c)]||base,base};const b=cell(c,'button');b.className='tile';b.style.setProperty('--c',c.c);
+if(photos[c.id]&&c.e){const s=document.createElement('small');s.textContent=c.e;b.append(s)}
+b.onclick=()=>{if(editing){target=c;$('phw').textContent=c.w;$('nw').value=c.w;$('file').value='';$('ph').showModal()}else{sent.push(c);bar();speak(c.w)}};return b}
+const bar=()=>$('bar').replaceChildren(...sent.map(c=>cell(c,'span')));
+const word=a=>({id:a[1],e:a[0],w:L=='eu'?EU[a[1]]:a[L=='es'?1:2],c:a[3]});
+const chip=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+function draw(){document.documentElement.lang=L;$('lang').value=L;$('say').textContent=T[L].say;
+document.body.classList.toggle('editing',editing);$('edit').textContent=editing?'✅':'📷';$('edit').setAttribute('aria-pressed',editing);$('edit').setAttribute('aria-label','Cambiar fotos');$('cfg').setAttribute('aria-label','Ajustes de voz IA');
+$('quick').replaceChildren(...T[L].quick.map(q=>chip(q,()=>speak(q))));
+$('core').replaceChildren(...core.map(a=>tile(word(a))));
+$('cats').replaceChildren(...cats.map((c,i)=>{const b=chip(L=='eu'?EUC[i]:c[L=='es'?0:1],()=>{cur=i;draw()});b.className=i==cur?'on':'';return b}));
+$('board').replaceChildren(...cats[cur][3].split(',').map(x=>{const[e,es,fr]=x.split(' ');return tile(word([e,es,fr.replace('_',' '),cats[cur][2]]))}));tabView();menu();library()}
+$('say').onclick=()=>speak(sent.map(c=>c.w).join(' '));
+$('del').onclick=()=>{sent.pop();bar()};$('clr').onclick=()=>{sent=[];bar()};
+$('lang').onchange=e=>{L=e.target.value;sent=[];bar();put('diloL2',L);draw()};
+$('edit').onclick=()=>{editing=!editing;if(editing)msg('Toca una tarjeta para cambiar su foto.');draw()};
+function form(){const p=$('prov').value,c=settings(p);for(const k of['key','url','model','voice'])$(k).value=c[k];$('note').textContent=c.note;$('url').readOnly=p!='custom'}
+const read=()=>{const p=$('prov').value;conf.all[p]={key:$('key').value.trim(),url:P[p].url||$('url').value.trim(),model:$('model').value.trim(),voice:$('voice').value.trim()};const ok=put('diloA',conf);order();return ok};
+const move=(i,d)=>{const o=conf.order,j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];put('diloA',conf);order()};
+function order(){$('order').replaceChildren(...conf.order.map((p,i)=>{const r=document.createElement('div');r.append(chip(`${i+1}. ${p}${settings(p).key?' ✓':''}`,()=>{$('prov').value=p;form()}),chip('▲',()=>move(i,-1)),chip('▼',()=>move(i,1)));return r}))}
+const save=(name,data)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name;a.click()};
+$('keys').onclick=()=>{$('prov').value=conf.order[0];form();order();$('api').showModal()};$('prov').onchange=form;
+$('ok').onclick=()=>{if(read())speak({eu:'Kaixo',es:'Hola',fr:'Bonjour'}[L],$('prov').value)};
+$('forget').onclick=()=>{$('key').value='';read();msg('Clave borrada.')};
+$('kexp').onclick=()=>save('esan-apis.json',{esanApi:conf});
+$('kimp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text()).esanApi;if(!d||typeof d.all!='object'||!Array.isArray(d.order))throw 0;
+conf={prov:'gemini',all:d.all,order:[...new Set([...d.order,...IDS])].filter(p=>IDS.includes(p))};put('diloA',conf);form();order();msg('Claves restauradas.')}catch(x){msg('El archivo no es una copia de APIs.')}e.target.value=''};
+$('close').onclick=()=>$('api').close();$('cfg').onclick=()=>$('app').showModal();$('appx').onclick=()=>$('app').close();
+$('sw').onclick=()=>{const v=$('nw').value.trim(),k=wk(target);if(!v||v==target.base)delete words[k];else words[k]=v;put('esanW',words);$('ph').close();bar();draw()};
+let look=store('esanBg',{mode:'normal'}),wall=store('esanWall','');
+function paint(){const r=document.documentElement.style,m=look.mode,col=m=='black'?'#000000':look.color;
+for(const k of['--bg','--card','--ink','--mute','--acc','color-scheme'])r.removeProperty(k);
+if(m!='normal'){const n=parseInt(col.slice(1),16),dark=((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)<140;
+r.setProperty('--bg',col);r.setProperty('--card',`color-mix(in srgb,${col} 91%,${dark?'white':'black'})`);r.setProperty('--ink',dark?'#d6d6d6':'#151515');r.setProperty('--mute',dark?'#3a3a3a':'#bbbbbb');r.setProperty('color-scheme',dark?'dark':'light');if(dark)r.setProperty('--acc','#5a52b8')}
+for(const k of['--font','--fs'])r.removeProperty(k);if(look.font)r.setProperty('--font',look.font);if(look.fs)r.setProperty('--fs',look.fs+'px');if(look.ink)r.setProperty('--ink',look.ink);
+const bd=document.body,veil=look.veil??.35;bd.classList.toggle('caps',!!look.caps);bd.classList.toggle('foto',!!wall);
+bd.style.backgroundImage=wall?`linear-gradient(color-mix(in srgb,var(--bg) ${veil*100}%,transparent),color-mix(in srgb,var(--bg) ${veil*100}%,transparent)),url(${wall})`:'';
+bd.style.backgroundSize='cover';bd.style.backgroundPosition='center';bd.style.backgroundAttachment='fixed';
+$('font').value=look.font||'';$('fs').value=look.fs||16;$('caps').checked=!!look.caps;$('veil').value=veil;if(look.ink)$('ink').value=look.ink;
+r.setProperty('--dim',look.dim??(m=='black'?.6:1));$('dim').value=look.dim??(m=='black'?.6:1)}
+const setLook=o=>{look={...look,...o};put('esanBg',look);paint()};
+$('bgb').onclick=()=>$('bgd').showModal();$('bgx').onclick=()=>$('bgd').close();
+$('bn0').onclick=()=>setLook({mode:'normal',dim:null});$('bk').onclick=()=>setLook({mode:'black',dim:null});
+$('font').onchange=e=>setLook({font:e.target.value});$('ink').oninput=e=>setLook({ink:e.target.value});$('inkx').onclick=()=>setLook({ink:null});
+$('fs').oninput=e=>setLook({fs:+e.target.value});$('caps').onchange=e=>setLook({caps:e.target.checked});$('veil').oninput=e=>setLook({veil:+e.target.value});
+$('bgf').onchange=async e=>{try{const bm=await createImageBitmap(e.target.files[0]),k=Math.min(1,1600/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=bm.width*k;cv.height=bm.height*k;cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+const d=cv.toDataURL('image/jpeg',.7);if(put('esanWall',d)){wall=d;paint()}}catch(x){msg('No se pudo leer la foto.')}e.target.value=''};
+$('bgfx').onclick=()=>{wall='';put('esanWall','');paint()};
+$('bc0').oninput=e=>setLook({mode:'custom',color:e.target.value});$('dim').oninput=e=>setLook({dim:+e.target.value});
+paint();
+$('phx').onclick=()=>$('ph').close();
+const keep=()=>{put('diloF',photos);bar();draw();$('ph').close()};
+$('orig').onclick=()=>{delete photos[target.id];keep()};
+$('file').onchange=async e=>{try{const bm=await createImageBitmap(e.target.files[0]),cv=document.createElement('canvas'),m=Math.min(bm.width,bm.height);cv.width=cv.height=240;cv.getContext('2d').drawImage(bm,(bm.width-m)/2,(bm.height-m)/2,m,m,0,0,240,240);photos[target.id]=cv.toDataURL('image/jpeg',.8);keep()}catch(x){msg('No se pudo leer la foto.')}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({photos,boards,words,look,wall})],{type:'application/json'}));a.download='esan-fotos.json';a.click()};
+$('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());const ph=d.photos||d;if(!Object.values(ph).every(v=>String(v).startsWith('data:image/')))throw 0;if(d.boards){if(!d.boards.every(b=>b.id&&Array.isArray(b.cards)))throw 0;boards=d.boards;saveT()}photos=ph;if(d.look){look=d.look;put('esanBg',look);wall=String(d.wall||'').startsWith('data:image/jpeg;base64,')&&!/[)\s"']/.test(d.wall.slice(23))?d.wall:'';put('esanWall',wall);paint()}if(d.words){words=d.words;put('esanW',words)}put('diloF',photos);draw();msg('Copia restaurada.')}catch(x){msg('La copia no es válida.')}};
+let adult=false;
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const lw=x=>words[x[0]+'|'+L]||x[L=='es'?1:L=='fr'?2:3];
+function library(){const i=L=='es'?0:L=='fr'?1:2,q=plain($('q').value.trim()),g=now?.startsWith('c:')?LIB[+now.slice(2)]:null,show=!!(q||g);
+$('main').hidden=show||!!now;$('libh').hidden=$('lib').hidden=!show;$('tab').hidden=!!q||!tab();
+if(!show)return $('lib').replaceChildren();
+const list=(q?LIB.flatMap(g=>g.items):g.items).filter(x=>(adult||!x[4])&&(!q||plain(lw(x)).includes(q))).sort((a,b)=>lw(a).localeCompare(lw(b),L));
+$('libh').textContent=(q?'🔍 '+$('q').value:g.n[i])+' ('+list.length+')';
+$('lib').replaceChildren(...list.slice(0,q?300:list.length).map(x=>tile({id:'a'+x[0],n:x[0],w:lw(x),c:'#5146e5'})))}
+$('q').oninput=()=>{library();window.scrollTo?.(0,0)};
+$('adult').onchange=e=>{adult=e.target.checked;menu();library()};
+$('off').onclick=async()=>{try{const box=await caches.open('esan-img'),all=LIB.flatMap(g=>g.items.map(x=>`img/${x[0]}.webp`));
+for(let n=0;n<all.length;n+=50){await box.addAll(all.slice(n,n+50));msg(Math.min(n+50,all.length)+' / '+all.length)}}catch(e){msg('No se pudo completar la descarga.')}};
+let boards=store('esanT',[]),now=null,removing=false,sure=false;
+if(!store('esanSeed',0)){for(const p of PLACES){const b=boards.find(b=>b.id==p.id);if(!b)boards.push(structuredClone(p));else if(!b.cards.length)b.cards=[...p.cards]}put('esanT',boards);put('esanSeed',1)}
+const BY=new Map(LIB.flatMap(g=>g.items).map(x=>[x[0],x]));
+const nm=(b,g)=>b.def?b.def[(L=='es'?1:L=='eu'?3:5)+(g?0:1)]:g?b.group:b.name;
+const saveT=()=>{put('esanT',boards);menu()};
+const tab=()=>boards.find(b=>b.id==now);
+function tabView(){const b=tab();$('tab').hidden=!b;if(!b)return;
+$('th').textContent=[nm(b,1),nm(b)].filter(Boolean).join(' › ');$('trm').textContent=removing?'✅ Terminar de quitar':'➖ Quitar';$('tdel').textContent=sure?'Pulsa otra vez para borrar':'🗑️ Borrar tablero';
+$('tg').replaceChildren(...b.cards.map((k,i)=>{const x=BY.get(k);const t=tile(x?{id:'a'+k,n:k,w:lw(x),c:'#5146e5'}:{id:k.id,img:k.img,w:k.w,c:'#7a5cc4'});if(removing)t.onclick=()=>{b.cards.splice(i,1);saveT();tabView()};return t}))}
+const open_=id=>{now=id;removing=sure=false;$('q').value='';$('nav').classList.remove('open');if($('side').open)$('side').close();tabView();menu();library();window.scrollTo?.(0,0)};
+function menu(){const i=L=='es'?0:L=='fr'?1:2;
+const item=(t,id,img,n)=>{const b=chip('',()=>open_(id));b.className=now==id?'on':'';if(img){const m=document.createElement('img');m.src=`img/${img}.webp`;m.alt='';m.loading='lazy';b.append(m)}
+const x=document.createElement('span');x.textContent=t;const c=document.createElement('small');c.textContent=n??'';b.append(x,c);return b};
+const head=t=>{const h=document.createElement('h3');h.textContent=t;return h};
+const groups={};boards.forEach(b=>(groups[nm(b,1)||'']??=[]).push(b));
+$('list').replaceChildren(item({eu:'🏠 Hasiera',es:'🏠 Principal',fr:'🏠 Accueil'}[L],null),head({eu:'Lekuak',es:'Lugares',fr:'Lieux'}[L]),
+...Object.entries(groups).flatMap(([g,l])=>[...(g?[head('🏫 '+g)]:[]),...l.map(b=>item((g?'↳ ':'')+nm(b),b.id,typeof b.cards[0]=='number'?b.cards[0]:null,b.cards.length))]));
+$('catl').replaceChildren(head({eu:'Kategoriak',es:'Categorías',fr:'Catégories'}[L]),...LIB.map((g,n)=>[g,n,g.items.filter(x=>adult||!x[4])]).filter(a=>a[2].length)
+.sort((a,b)=>(a[0].n[0]=='Sin clasificar')-(b[0].n[0]=='Sin clasificar')||a[0].n[i].localeCompare(b[0].n[i],L)).map(([g,n,l])=>item(g.n[i],'c:'+n,l[0][0],l.length)));
+$('groups').replaceChildren(...[...new Set(boards.map(b=>nm(b,1)).filter(Boolean))].map(g=>new Option(g)))}
+$('menu').onclick=()=>$('nav').classList.toggle('open');$('newp').onclick=()=>$('side').showModal();$('bx').onclick=()=>$('side').close();
+$('bc').onclick=()=>{const name=$('bn').value.trim();if(!name)return;const b={id:'t'+Date.now(),name,group:$('bg').value.trim(),cards:[]};boards.push(b);saveT();$('bn').value=$('bg').value='';open_(b.id)};
+$('tren').onclick=()=>{$('bn2')?.remove();const i=document.createElement('input');i.id='bn2';i.value=nm(tab());i.setAttribute('aria-label','Nombre');$('th').replaceChildren(i);i.focus();
+i.onchange=()=>{const b=tab(),v=i.value.trim();if(v){b.group=nm(b,1);b.name=v;delete b.def;saveT()}tabView()}};
+$('tdel').onclick=()=>{if(!sure){sure=true;return tabView()}boards=boards.filter(b=>b.id!=now);saveT();now=null;sure=false;tabView()};
+$('trm').onclick=()=>{removing=!removing;tabView()};
+function results(){const q=plain($('pq').value.trim()),b=tab();if(!q)return $('pg').replaceChildren();
+const found=[...BY.values()].filter(x=>(adult||!x[4])&&plain(lw(x)).includes(q)).sort((a,c)=>plain(lw(a)).indexOf(q)-plain(lw(c)).indexOf(q)||lw(a).length-lw(c).length).slice(0,60);
+$('pg').replaceChildren(...found.map(x=>{const t=tile({id:'a'+x[0],n:x[0],w:lw(x),c:b.cards.includes(x[0])?'#2e9e4f':'#5146e5'});t.onclick=()=>{if(!b.cards.includes(x[0])){b.cards.push(x[0]);saveT();tabView();results();msg('Añadido: '+lw(x))}};return t}))}
+$('tadd').onclick=()=>{$('pq').value='';results();$('pick').showModal()};$('pq').oninput=results;$('px').onclick=()=>$('pick').close();
+const square=async f=>{const bm=await createImageBitmap(f),cv=document.createElement('canvas'),m=Math.min(bm.width,bm.height);cv.width=cv.height=240;cv.getContext('2d').drawImage(bm,(bm.width-m)/2,(bm.height-m)/2,m,m,0,0,240,240);return cv.toDataURL('image/jpeg',.8)};
+$('of').onchange=async()=>{const w=$('ow').value.trim();if(!w){$('of').value='';return msg('Escribe primero la palabra.')}try{tab().cards.push({id:'o'+Date.now(),w,img:await square($('of').files[0])});saveT();tabView();$('ow').value=$('of').value='';msg('Tarjeta añadida.')}catch(e){msg('No se pudo leer la foto.')}};
+draw();
+if('serviceWorker'in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
