@@ -99,7 +99,7 @@ header{gap:6px;margin-bottom:6px;justify-content:flex-end;flex-wrap:wrap}header 
 <h3>Voz</h3><label><input id="net" type="checkbox" style="width:auto;min-height:0"> <span>Permitir voz por internet (Google e IA)</span></label><p><small>Con la voz por internet, las frases se envían a Google o al proveedor de IA.</small></p>
 <h3>Copia automática</h3><select id="snap" aria-label="Copia automática"></select><button id="snapr">Restaurar copia automática</button>
 <p><small>Teclado: Tab cambia de zona, las flechas mueven, Intro elige, Ctrl+Intro habla, Retroceso borra, Alt+flechas ordena en edición.</small></p>
-<h3>Contenido</h3><label><input id="adult" type="checkbox" style="width:auto;min-height:0"> Mostrar contenido sensible (sexualidad)</label><p><small>v10 · EU ES FR EN</small> <button id="appx">Cerrar</button></p></dialog>
+<h3>Contenido</h3><label><input id="adult" type="checkbox" style="width:auto;min-height:0"> Mostrar contenido sensible (sexualidad)</label><p><small>v11 · EU ES FR EN</small> <button id="appx">Cerrar</button></p></dialog>
 <dialog id="bgd"><h2>🌓 Fondo de pantalla</h2><div class="row"><button id="bn0">Actual</button><button id="bk">Negro</button></div>
 <label>Personalizado<input id="bc0" type="color" value="#2b2b33"></label><label>Tipo de letra<select id="font"><option value="">Nunito (actual)</option><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="'Atkinson Hyperlegible',Verdana,sans-serif">Atkinson (alta legibilidad)</option><option value="'Comic Sans MS','Comic Neue',cursive">Comic Sans</option><option value="Georgia,serif">Georgia</option></select></label>
 <label>Color de letra<input id="ink" type="color" value="#1b1d36"></label><button id="inkx">Color de letra automático</button>
@@ -112,6 +112,21 @@ header{gap:6px;margin-bottom:6px;justify-content:flex-end;flex-wrap:wrap}header 
 <div class="row" id="ord" style="margin-top:12px"><button id="mfirst">⏮ Al principio</button><button id="mprev">◀ Antes</button><button id="mnext">Después ▶</button><button id="mdel">➖ Quitar de este tablero</button></div>
 <h3>Copiar o clonar a un tablero</h3><label>Tablero<select id="dest"></select></label><label id="destl">Nombre del tablero nuevo<input id="destn"></label><label>Nombre de la copia<input id="cname"></label><button id="copy">📋 Copiar</button><div class="row" style="margin-top:12px"><button id="orig">Volver al pictograma</button><button id="phx">Cerrar</button></div></dialog>
 <script src="data.js"></script>
+<script>
+// Cambios de vocabulario sobre data.js (no hace falta editar ese archivo)
+(()=>{const EXACT={ // palabra en euskera: [es, fr, euskera nuevo, en]
+desgaitasuna:['discapacidad','handicap','elbarritasuna','disability'],
+minusbaliatu:['persona con discapacidad','personne handicapée','elbarritu','person with a disability'],
+minusbaliatuak:['personas con discapacidad','personnes handicapées','elbarrituak','people with disabilities'],
+letrak:['palabras','mots','hitzak','words']};
+const keep=(o,n)=>o[0]===o[0].toUpperCase()?n[0].toUpperCase()+n.slice(1):n;
+const swap=t=>String(t).replace(/desgaitasun|minusbaliatu|\bletrak\b/gi,m=>keep(m,{desgaitasun:'elbarritasun',minusbaliatu:'elbarritu',letrak:'hitzak'}[m.toLowerCase()]));
+// a = lista; es, fr, eu, en = posiciones de cada idioma
+function fix(a,es,fr,eu,en){const old=a[eu];if(!old)return;const t=EXACT[String(old).trim().toLowerCase()];
+if(t){a[es]=keep(old,t[0]);a[fr]=keep(old,t[1]);a[eu]=keep(old,t[2]);if(en!=null)a[en]=keep(old,t[3])}else a[eu]=swap(old)}
+for(const g of LIB){fix(g.n,0,1,2,3);for(const x of g.items)fix(x,1,2,3,5)}
+if(typeof PLACES!='undefined')for(const p of PLACES)if(p.def){fix(p.def,1,5,3);fix(p.def,2,6,4)}})();
+</script>
 <script>
 const $=id=>document.getElementById(id);
 // [emoji, español, francés, color]; euskera en EU
@@ -319,7 +334,7 @@ $('exp').onclick=()=>save('erran-fotos.json',payload());
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());await snapshot(' *');restore(d);msg('Copia restaurada.')}catch(x){msg('La copia no es válida.')}e.target.value=''};
 let adult=false;
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lw=x=>words[x[0]+'|'+L]||x[L=='fr'?2:L=='eu'?3:1];
+const lw=x=>words[x[0]+'|'+L]||L=='en'&&x[5]||x[L=='fr'?2:L=='eu'?3:1];
 // Números: se ordenan por su valor, no por orden alfabético
 const NUMS=['cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte','zero bat bi hiru lau bost sei zazpi zortzi bederatzi hamar hamaika hamabi hamahiru hamalau hamabost hamasei hamazazpi hemezortzi hemeretzi hogei','zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt','zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'].map(l=>l.split(' '));
 function num(x){for(const t of[lw(x),x[1],x[2],x[3]]){const k=plain(String(t||'')).trim().replace(/^(numero|nombre|number) | zenbakia$/g,'');if(/^\d+$/.test(k))return+k;for(const l of NUMS){const i=l.indexOf(k);if(i>=0)return i}}return Infinity}
@@ -329,7 +344,7 @@ if(!show)return $('lib').replaceChildren();
 const list=(q?LIB.flatMap(g=>g.items):g.items).filter(x=>(adult||!x[4])&&(!q||plain(lw(x)).includes(q))).sort((a,b)=>(!q&&g.n.includes('Zenbakiak')&&num(a)!==num(b)?(num(a)<num(b)?-1:1):lw(a).localeCompare(lw(b),L,{numeric:true})));
 // al buscar, también las palabras básicas y las tarjetas propias
 const seen=new Set(),extra=q?[...[...BASE.keys()].map(k=>({id:k,ref:k})),...boards.flatMap(b=>b.cards).filter(k=>typeof k=='object'&&!k.ref)].map(card).filter(c=>{const w=words[wk(c)]||c.w,key=w+'|'+(c.img||c.e||'');return plain(w).includes(q)&&!seen.has(key)&&seen.add(key)}):[];
-$('libh').textContent=(q?'🔍 '+$('q').value:g.n[i])+' ('+(extra.length+list.length)+')';
+$('libh').textContent=(q?'🔍 '+$('q').value:(L=='en'&&g.n[3]||g.n[i]))+' ('+(extra.length+list.length)+')';
 $('lib').replaceChildren(...extra.map(tile),...list.slice(0,q?300:list.length).map(x=>tile({id:'a'+x[0],n:x[0],w:lw(x),c:'#5146e5'})))}
 $('q').oninput=()=>{document.body.classList.toggle('searching',!!$('q').value.trim());library();window.scrollTo?.(0,0)};
 $('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};
@@ -380,7 +395,7 @@ const groups={};boards.forEach(b=>(groups[nm(b,1)||'']??=[]).push(b));
 $('list').replaceChildren(item({eu:'🏠 Hasiera',es:'🏠 Principal',fr:'🏠 Accueil',en:'🏠 Home'}[L],null),head({eu:'Lekuak',es:'Lugares',fr:'Lieux',en:'Places'}[L]),
 ...Object.entries(groups).flatMap(([g,l])=>[...(g?[head('🏫 '+g)]:[]),...l.map(b=>item((g?'↳ ':'')+nm(b),b.id,typeof b.cards[0]=='number'?b.cards[0]:null,b.cards.length))]));
 $('catl').replaceChildren(head({eu:'Kategoriak',es:'Categorías',fr:'Catégories',en:'Categories'}[L]),...LIB.map((g,n)=>[g,n,g.items.filter(x=>adult||!x[4])]).filter(a=>a[2].length)
-.sort((a,b)=>(a[0].n[0]=='Sin clasificar')-(b[0].n[0]=='Sin clasificar')||a[0].n[i].localeCompare(b[0].n[i],L)).map(([g,n,l])=>item(g.n[i],'c:'+n,l[0][0],l.length)));
+.sort((a,b)=>(a[0].n[0]=='Sin clasificar')-(b[0].n[0]=='Sin clasificar')||a[0].n[i].localeCompare(b[0].n[i],L)).map(([g,n,l])=>item((L=='en'&&g.n[3]||g.n[i]),'c:'+n,l[0][0],l.length)));
 $('groups').replaceChildren(...[...new Set(boards.map(b=>nm(b,1)).filter(Boolean))].map(g=>new Option(g)))}
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);if(o)$('navx').focus()};const closeNav=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);$('menu').focus()};$('navx').onclick=$('shade').onclick=closeNav;
 $('newp').onclick=()=>$('side').showModal();$('bx').onclick=()=>$('side').close();
