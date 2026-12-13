@@ -114,14 +114,42 @@ function local(t,why){const v=window.speechSynthesis?.getVoices().find(v=>v.lang
 if(!v&&L=='eu')return msg((why||'Falta la clave API.')+' Este dispositivo no tiene voz en euskera.');
 if(!window.speechSynthesis)return msg('No hay voz disponible.');
 speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang={eu:'eu-ES',es:'es-ES',fr:'fr-FR'}[L];if(v)u.voice=v;speechSynthesis.speak(u);if(why)msg(why+' Uso la voz del dispositivo.')}
+// ---- Voz en euskera sin clave y en cualquier dispositivo (idea de EKI PDF) ----
+// 1) voz de Google Translate por <audio>; 2) voces Piper maider/antton (HiTZ/Aholab, CC BY 4.0) dentro del navegador
+const hasDev=()=>!!window.speechSynthesis?.getVoices().some(v=>v.lang.toLowerCase().startsWith(L));
+function pieces(t,max=180){const o=[];let r=t.trim();while(r.length>max){let i=Math.max(r.lastIndexOf('. ',max),r.lastIndexOf(', ',max),r.lastIndexOf(' ',max));if(i<=0)i=max;o.push(r.slice(0,i+1).trim());r=r.slice(i+1)}if(r.trim())o.push(r.trim());return o}
+let au;
+function playUrl(u,n,timeout=15000){return new Promise((ok,ko)=>{au?.pause();const a=au=new Audio();let done=false;const end=f=>{if(!done){done=true;clearTimeout(w);f()}};
+const w=setTimeout(()=>{a.pause();end(()=>ko(Error('tiempo')))},timeout);
+a.onerror=()=>end(()=>ko(Error('audio')));a.onended=()=>end(ok);a.onplaying=()=>clearTimeout(w);
+a.src=u;a.play().catch(e=>end(()=>ko(e)))})}
+async function online(t,n){const tl={eu:'eu',es:'es',fr:'fr'}[L];
+for(const q of pieces(t)){if(n!=turn)return;await playUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(q)}`,n)}}
+const PIPER='https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.4/+esm';
+function pw(){let mod=null,voice='',job=0;const back=new Map();
+self.onmessage=async ev=>{const m=ev.data;try{
+if(!mod){mod=await import(m.lib);for(const v of['maider','antton'])mod.PATH_MAP['eu_ES-'+v+'-medium']='../../../../rhasspy/piper-voices/resolve/main/eu/eu_ES/'+v+'/medium/eu_ES-'+v+'-medium.onnx'}
+const id='eu_ES-'+m.name+'-medium';if(voice!==id){if(mod.TtsSession)mod.TtsSession._instance=null;voice=id}
+const blob=await mod.predict({text:m.text,voiceId:id});self.postMessage({id:m.id,blob})}catch(e){voice='';self.postMessage({id:m.id,error:String(e&&e.message||e)})}}}
+let pwk,pj=0,pq=Promise.resolve();const pm=new Map();
+function piperWav(text){if(!pwk){pwk=new Worker(URL.createObjectURL(new Blob(['('+pw.toString()+')()'],{type:'text/javascript'})));
+pwk.onmessage=e=>{const j=pm.get(e.data.id);if(!j)return;pm.delete(e.data.id);e.data.error?j.ko(Error(e.data.error)):j.ok(e.data.blob)};
+pwk.onerror=e=>{try{e.preventDefault()}catch(x){}const js=[...pm.values()];pm.clear();pwk=null;js.forEach(j=>j.ko(Error('worker')))}}
+const job=pq.then(()=>new Promise((ok,ko)=>{const id=++pj;pm.set(id,{ok,ko});pwk.postMessage({id,lib:PIPER,name:conf.piper||'maider',text})}));pq=job.catch(()=>{});return job}
+async function piper(t,n){if(L!='eu')throw Error('solo euskera');msg('Preparando la voz en euskera (la primera vez tarda)…');
+try{navigator.storage?.persist?.()}catch(e){}
+const blob=await piperWav(t);if(n!=turn)return;msg('');const u=URL.createObjectURL(blob);try{await playUrl(u,n,60000)}finally{URL.revokeObjectURL(u)}}
 let turn=0,playing;
 async function speak(t,only){if(!t)return;const n=++turn;
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
-try{playing?.stop()}catch(e){}
+try{playing?.stop()}catch(e){}try{au?.pause()}catch(e){}
 let why;for(const p of only?[only]:conf.order){const c=settings(p);if(!c.key||!c.model||/orpheus/.test(c.model))continue;
 try{const audio=await ctx.decodeAudioData(await ai(t,p,c));if(n!=turn)return;playing=ctx.createBufferSource();playing.buffer=audio;playing.connect(ctx.destination);playing.start();return}
 catch(e){why=p+': '+(e.message.startsWith('Error')?e.message:'no respondió')+'.'}}
-if(n==turn)local(t,why)}
+if(n!=turn)return;
+if(L=='eu'||!hasDev()){try{await online(t,n);return}catch(e){if(n!=turn)return}
+try{await piper(t,n);return}catch(e){if(n!=turn)return}}
+local(t,why)}
 function pic(c){const k=photos[c.id]||c.img||(c.n?`img/${c.n}.webp`:PIC[c.id]&&`img/${PIC[c.id]}.webp`);const i=document.createElement(k?'img':'i');if(k){i.src=k;i.alt='';i.loading='lazy'}else i.textContent=c.e;return i}
 function cell(c,tag){const b=document.createElement(tag);b.append(pic(c),c.w);return b}
 function tile(c){const base=c.w;c={...c,w:words[wk(c)]||base,base};const b=cell(c,'button');b.className='tile';b.style.setProperty('--c',c.c);
