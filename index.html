@@ -1,7 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Esan: comunicador con pictogramas</title>
-<meta name="claude:search" content="Comunicador CAA de prueba en euskara, español y francés. Se tocan pictogramas para formar una frase y oírla en voz alta. Incluye frases rápidas, cambio de pictogramas por fotos y voz con IA.">
+<title>Erran</title>
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -52,11 +51,12 @@ header #vzb,header #edit,header #bgb,header #keys,header #cfg{flex:1;min-width:4
 .row{gap:6px;margin-bottom:8px}#say{font-size:18px}
 #quick{flex-wrap:nowrap;overflow-x:auto;padding:3px}#quick button{flex:none;min-height:44px;padding:8px 12px}}
 @media(max-height:500px){.top{position:static}}
+body>#q{display:block;width:100%;margin-bottom:8px}body.searching .top{position:static}
 </style></head><body>
 <a class="skip" href="#core">Ir a los pictogramas</a><a class="skip" href="#list">Ir a los tableros</a>
-<aside id="nav"><button id="navx" aria-label="Cerrar">✕</button><b class="brand">Esan</b><input id="q" type="search" aria-label="Bilatu / Buscar" placeholder="🔍 Bilatu / Buscar"><div id="list"></div><button id="newp">＋ Nuevo tablero</button><div id="catl"></div></aside>
+<aside id="nav"><button id="navx" aria-label="Cerrar">✕</button><b class="brand">Erran</b><input id="q" type="search" aria-label="Bilatu / Buscar" placeholder="🔍 Bilatu / Buscar"><div id="list"></div><button id="newp">＋ Nuevo tablero</button><div id="catl"></div></aside>
 <div id="shade"></div>
-<header><button id="menu" aria-expanded="false" aria-label="Tableros">☰</button><b role="heading" aria-level="1">Esan</b><select id="lang" aria-label="Idioma"><option value="eu">Euskara</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
+<header><button id="menu" aria-expanded="false" aria-label="Tableros">☰</button><b role="heading" aria-level="1">Erran</b><select id="lang" aria-label="Idioma"><option value="eu">Euskara</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
 <button id="vzb" aria-label="Elegir voz">🗣️</button>
 <button id="edit" aria-pressed="false">✏️</button><button id="bgb" aria-label="Fondo de pantalla">🌓</button><button id="keys" aria-label="Claves API">🔑</button><button id="cfg" aria-label="Configuración de la app">⚙️</button></header>
 <div class="top"><div id="bar" class="row" aria-live="polite"></div><div class="row"><button id="say"></button><button id="del" aria-label="Borrar la última palabra">⌫</button><button id="clr" aria-label="Borrar la frase">🗑️</button></div></div>
@@ -86,7 +86,7 @@ header #vzb,header #edit,header #bgb,header #keys,header #cfg{flex:1;min-width:4
 <h3>Voz</h3><label><input id="net" type="checkbox" style="width:auto;min-height:0"> <span>Permitir voz por internet (Google e IA)</span></label><p><small>Con la voz por internet, las frases se envían a Google o al proveedor de IA.</small></p>
 <h3>Copia automática</h3><select id="snap" aria-label="Copia automática"></select><button id="snapr">Restaurar copia automática</button>
 <p><small>Teclado: Tab cambia de zona, las flechas mueven, Intro elige, Ctrl+Intro habla, Retroceso borra, Alt+flechas ordena en edición.</small></p>
-<h3>Contenido</h3><label><input id="adult" type="checkbox" style="width:auto;min-height:0"> Mostrar contenido sensible (sexualidad)</label><p><small>v7 · EU ES FR EN</small> <button id="appx">Cerrar</button></p></dialog>
+<h3>Contenido</h3><label><input id="adult" type="checkbox" style="width:auto;min-height:0"> Mostrar contenido sensible (sexualidad)</label><p><small>v9 · EU ES FR EN</small> <button id="appx">Cerrar</button></p></dialog>
 <dialog id="bgd"><h2>🌓 Fondo de pantalla</h2><div class="row"><button id="bn0">Actual</button><button id="bk">Negro</button></div>
 <label>Personalizado<input id="bc0" type="color" value="#2b2b33"></label><label>Tipo de letra<select id="font"><option value="">Nunito (actual)</option><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="'Atkinson Hyperlegible',Verdana,sans-serif">Atkinson (alta legibilidad)</option><option value="'Comic Sans MS','Comic Neue',cursive">Comic Sans</option><option value="Georgia,serif">Georgia</option></select></label>
 <label>Color de letra<input id="ink" type="color" value="#1b1d36"></label><button id="inkx">Color de letra automático</button>
@@ -113,7 +113,7 @@ const EU={yo:'Ni','tú':'Zu',quiero:'Nahi dut',ir:'Joan','más':'Gehiago','sí':
 const EUC=['Janaria','Ekintzak','Emozioak','Lekuak eta gauzak','Pertsonak'];
 const EN={yo:'I','tú':'you',quiero:'I want',ir:'go','más':'more','sí':'yes',no:'no',ayuda:'help',manzana:'apple',pan:'bread',pasta:'pasta',pollo:'chicken','plátano':'banana',galleta:'cookie',leche:'milk',agua:'water',zumo:'juice',comer:'eat',beber:'drink',dormir:'sleep',jugar:'play',ver:'see',escuchar:'listen',parar:'stop',ducharme:'take a shower',contento:'happy',triste:'sad',enfadado:'angry',miedo:'scared',cansado:'tired',enfermo:'sick',dolor:'pain',calor:'hot','frío':'cold',casa:'home',escuela:'school','médico':'doctor',parque:'park','baño':'toilet',cama:'bed','móvil':'phone','televisión':'TV',coche:'car','mamá':'mom','papá':'dad',abuela:'grandma',abuelo:'grandpa',profe:'teacher',amigos:'friends'};
 const ENC=['Food','Actions','Feelings','Places and things','People'];
-const T={en:{say:'🔊 Speak',quick:['I need help','It hurts','Please wait']},eu:{say:'🔊 Esan',quick:['Laguntza behar dut','Min dut','Itxaron, otoi']},es:{say:'🔊 Decir',quick:['Necesito ayuda','Me duele','Espera, por favor']},fr:{say:'🔊 Dire',quick:['J’ai besoin d’aide','J’ai mal','Attends, s’il te plaît']}};
+const T={en:{say:'🔊 Speak',quick:['I need help','It hurts','Please wait']},eu:{say:'🔊 Erran',quick:['Laguntza behar dut','Min dut','Itxaron, otoi']},es:{say:'🔊 Decir',quick:['Necesito ayuda','Me duele','Espera, por favor']},fr:{say:'🔊 Dire',quick:['J’ai besoin d’aide','J’ai mal','Attends, s’il te plaît']}};
 const P={gemini:{url:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera. Sirven las claves AQ. y las antiguas AIza.'},
 openrouter:{url:'https://openrouter.ai/api/v1',model:'google/gemini-3.8-flash-lite-tts',voice:'Kore',note:'Genera voz en euskera con el modelo de Gemini.'},
 groq:{url:'https://api.groq.com/openai/v1',model:'canopylabs/orpheus-v1-english',voice:'autumn',note:'Aviso: sus voces son en inglés y árabe. No sirve para euskera.'},
@@ -249,7 +249,7 @@ const save=(name,data)=>{const a=document.createElement('a');a.href=URL.createOb
 $('keys').onclick=()=>{$('prov').value=conf.order[0];form();order();$('api').showModal()};$('prov').onchange=form;
 $('ok').onclick=()=>{if(read())speak({eu:'Kaixo',es:'Hola',fr:'Bonjour',en:'Hello'}[L],$('prov').value)};
 $('forget').onclick=()=>{$('key').value='';read();msg('Clave borrada.')};
-$('kexp').onclick=()=>save('esan-apis.json',{esanApi:conf});
+$('kexp').onclick=()=>save('erran-apis.json',{esanApi:conf});
 $('kimp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text()).esanApi;if(!d||typeof d.all!='object'||!Array.isArray(d.order))throw 0;
 conf={prov:'gemini',all:d.all,order:[...new Set([...d.order,...IDS])].filter(p=>IDS.includes(p))};put('diloA',conf);form();order();msg('Claves restauradas.')}catch(x){msg('El archivo no es una copia de APIs.')}e.target.value=''};
 $('close').onclick=()=>$('api').close();$('cfg').onclick=()=>{$('net').checked=net;snapList();$('app').showModal()};$('appx').onclick=()=>$('app').close();
@@ -302,7 +302,7 @@ async function snapList(){try{const keys=(await idb('readonly',s=>s.getAllKeys()
 async function snapRestore(key){const t=await idb('readonly',s=>s.get(key));restore(JSON.parse(t))}
 $('snapr').onclick=async()=>{const k=$('snap').value;if(!k)return;try{const t=await idb('readonly',s=>s.get(k));await snapshot(' *');restore(JSON.parse(t));msg('Copia restaurada.')}catch(e){msg('La copia no es válida.')}};
 $('net').onchange=e=>{net=e.target.checked;put('esanNet',net)};
-$('exp').onclick=()=>save('esan-fotos.json',payload());
+$('exp').onclick=()=>save('erran-fotos.json',payload());
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());await snapshot(' *');restore(d);msg('Copia restaurada.')}catch(x){msg('La copia no es válida.')}e.target.value=''};
 let adult=false;
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -314,9 +314,16 @@ function library(){const i=L=='fr'?1:L=='eu'?2:0,q=plain($('q').value.trim()),g=
 $('main').hidden=show||!!now;$('libh').hidden=$('lib').hidden=!show;$('tab').hidden=!!q||!tab();
 if(!show)return $('lib').replaceChildren();
 const list=(q?LIB.flatMap(g=>g.items):g.items).filter(x=>(adult||!x[4])&&(!q||plain(lw(x)).includes(q))).sort((a,b)=>(!q&&g.n.includes('Zenbakiak')&&num(a)!==num(b)?(num(a)<num(b)?-1:1):lw(a).localeCompare(lw(b),L,{numeric:true})));
-$('libh').textContent=(q?'🔍 '+$('q').value:g.n[i])+' ('+list.length+')';
-$('lib').replaceChildren(...list.slice(0,q?300:list.length).map(x=>tile({id:'a'+x[0],n:x[0],w:lw(x),c:'#5146e5'})))}
-$('q').oninput=()=>{library();window.scrollTo?.(0,0)};
+// al buscar, también las palabras básicas y las tarjetas propias
+const seen=new Set(),extra=q?[...[...BASE.keys()].map(k=>({id:k,ref:k})),...boards.flatMap(b=>b.cards).filter(k=>typeof k=='object'&&!k.ref)].map(card).filter(c=>{const w=words[wk(c)]||c.w,key=w+'|'+(c.img||c.e||'');return plain(w).includes(q)&&!seen.has(key)&&seen.add(key)}):[];
+$('libh').textContent=(q?'🔍 '+$('q').value:g.n[i])+' ('+(extra.length+list.length)+')';
+$('lib').replaceChildren(...extra.map(tile),...list.slice(0,q?300:list.length).map(x=>tile({id:'a'+x[0],n:x[0],w:lw(x),c:'#5146e5'})))}
+$('q').oninput=()=>{document.body.classList.toggle('searching',!!$('q').value.trim());library();window.scrollTo?.(0,0)};
+$('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};
+// en móvil el buscador va en la pantalla principal: dentro del menú, este tapaba los resultados
+const phone=window.matchMedia?.('(max-width:799px)');
+function placeSearch(){phone?.matches?document.querySelector('header').after($('q')):$('list').before($('q'))}
+phone?.addEventListener?.('change',placeSearch);placeSearch();
 $('adult').onchange=e=>{adult=e.target.checked;menu();library();tabView()};
 $('off').onclick=async()=>{try{const box=await caches.open('esan-img'),all=LIB.flatMap(g=>g.items.map(x=>`img/${x[0]}.webp`));
 for(let n=0;n<all.length;n+=50){await box.addAll(all.slice(n,n+50));msg(Math.min(n+50,all.length)+' / '+all.length)}}catch(e){msg('No se pudo completar la descarga.')}};
@@ -351,7 +358,7 @@ if(same&&!words[wk(target)]&&!photos[target.id]&&target.n)k=target.n;
 else if(same&&!words[wk(target)]&&!photos[target.id]&&ref)k={id:uid,ref};
 else{const x=target.n||PIC[target.id];k={id:uid,w:name,e:target.e,img:photos[target.id]||target.img||(x?`img/${x}.webp`:undefined)}}
 b.cards.push(k);saveT();tabView();$('ph').close();msg(tr('Copiado en: ')+nm(b))};
-const open_=id=>{now=id;removing=sure=false;$('q').value='';$('nav').classList.remove('open');if($('side').open)$('side').close();tabView();menu();library();window.scrollTo?.(0,0)};
+const open_=id=>{now=id;removing=sure=false;$('q').value='';document.body.classList.remove('searching');$('nav').classList.remove('open');if($('side').open)$('side').close();tabView();menu();library();window.scrollTo?.(0,0)};
 function menu(){const i=L=='fr'?1:L=='eu'?2:0;
 const item=(t,id,img,n)=>{const b=chip('',()=>open_(id));b.className=now==id?'on':'';if(img){const m=document.createElement('img');m.src=`img/${img}.webp`;m.alt='';m.loading='lazy';b.append(m)}
 const x=document.createElement('span');x.textContent=t;const c=document.createElement('small');c.textContent=n??'';b.append(x,c);return b};
