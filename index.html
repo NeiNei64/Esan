@@ -369,7 +369,6 @@ $('q').oninput=()=>{document.body.classList.toggle('searching',!!$('q').value.tr
 $('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};
 {const az=$('abc');
 az.replaceChildren(...[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].map(l=>chip(l,()=>{$('q').value+=l;$('q').oninput()})),
-chip('⌫',()=>{$('q').value=$('q').value.slice(0,-1);$('q').oninput()}),
 chip('✕ ABC',()=>{$('q').value='';$('q').oninput();az.hidden=true}));
 az.lastChild.className='x';
 $('q').addEventListener('focus',()=>az.hidden=false);
