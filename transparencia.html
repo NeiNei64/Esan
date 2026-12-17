@@ -1,8 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com">
 <title>Transparencia · Erran</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1d36;background:#f3f4fb}h1,h2{color:#5146e5}a{color:#5146e5}code{background:#fff;padding:2px 5px;border-radius:6px;font-size:.9em}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3e5f3;padding:6px 10px;text-align:left;font-size:.95em}#ll{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 1.5rem}#ll button{font:inherit;padding:6px 12px;border-radius:10px;border:1px solid #c9cbe8;background:#fff;cursor:pointer;color:#1b1d36}#ll button[aria-pressed=true]{background:#5146e5;color:#fff;border-color:#5146e5}section[hidden]{display:none}</style>
-</head><body>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"in-ee61259be20d4d998dbee55c3a741e3a"}'></script></head><body>
 <nav id="ll" aria-label="Hizkuntza / Idioma / Langue / Language"><button data-l="eu">Euskara</button><button data-l="es">Español</button><button data-l="fr">Français</button><button data-l="en">English</button></nav>
 <section data-l="eu"><h1>Gardentasun-politika</h1>
 <p><em>Azken eguneratzea: 2026-12-17</em></p>
@@ -11,8 +11,8 @@
 <h2>Finantziazioa eta interes-ilorik eza</h2>
 <table><tr><th>Elementua</th><th>Egoera</th></tr>
 <tr><td>Iragarkiak</td><td>Ez daude</td></tr>
-<tr><td>Analitika edo telemetria</td><td>Ez dago</td></tr>
-<tr><td>Datuen salmenta edo emana</td><td>Ez dago: datuak ez dira gailutik ateratzen (ikus Pribatutasuna)</td></tr>
+<tr><td>Analitika edo telemetria</td><td>Bisiten neurketa agregatua bakarrik (Cloudflare Web Analytics, cookie-rik gabe)</td></tr>
+<tr><td>Datuen salmenta edo emana</td><td>Ez dago: app-aren datuak ez dira gailutik ateratzen; bisitaren datu tekniko agregatuak bakarrik erregistratzen dira (ikus Pribatutasuna)</td></tr>
 <tr><td>Erabiltzaile-kontuak edo ordainketak</td><td>Ez daude</td></tr>
 <tr><td>Kanpoko finantziazioa</td><td>Ez dago; ostatu estatikoaren kostuak erantzulearen kontu</td></tr></table>
 <h2>Teknikako erabaki garrantzitsuak</h2>
@@ -28,6 +28,7 @@
 <li>Ostatze estatikoa, orriak eta baliabideak banatzeko.</li>
 <li>CDN publikoak (jsDelivr, cdnjs, Hugging Face) liburutegi eta ahots libreetarako.</li>
 <li>Google Fonts tipografietarako.</li>
+<li>Cloudflare Web Analytics: bisiten neurketa agregatu eta anonimoa, cookie-rik eta datu pertsonalik gabe (ikus Pribatutasuna).</li>
 <li>Google (itzulpen/ahotsa) eta AA hornitzaileak, erabiltzaileak lineako ahotsa eskatzen duenean edo bere gakoa konfiguratzen duenean soilik.</li>
 </ul>
 <p>Horietako inork ez jasotzen datu pertsonalik app-etik, Pribatutasun-politikan deskribatutakoa izan ezik.</p>
@@ -39,8 +40,8 @@
 <h2>Financiación y ausencia de conflictos de interés</h2>
 <table><tr><th>Elemento</th><th>Estado</th></tr>
 <tr><td>Publicidad</td><td>No existe</td></tr>
-<tr><td>Analítica o telemetría</td><td>No existe</td></tr>
-<tr><td>Venta o cesión de datos</td><td>No existe: los datos no salen del dispositivo (ver Privacidad)</td></tr>
+<tr><td>Analítica o telemetría</td><td>Solo medición agregada de visitas (Cloudflare Web Analytics, sin cookies)</td></tr>
+<tr><td>Venta o cesión de datos</td><td>No existe: los datos de la app no salen del dispositivo; solo se registran datos técnicos agregados de la visita (ver Privacidad)</td></tr>
 <tr><td>Cuentas de usuario o pagos</td><td>No existen</td></tr>
 <tr><td>Financiación externa</td><td>No existe; los costes de alojamiento estático corren a cargo del responsable</td></tr></table>
 <h2>Decisiones técnicas relevantes</h2>
@@ -56,6 +57,7 @@
 <li>Alojamiento estático, para servir las páginas y recursos.</li>
 <li>CDN públicos (jsDelivr, cdnjs, Hugging Face) para librerías y voces libres.</li>
 <li>Google Fonts para las tipografías.</li>
+<li>Cloudflare Web Analytics: medición agregada y anónima de las visitas, sin cookies ni datos personales (ver Privacidad).</li>
 <li>Google (traducción/voz) y proveedores de IA, únicamente cuando el usuario pide voz en línea o configura su propia clave.</li>
 </ul>
 <p>Ninguno de estos servicios recibe datos personales desde la app más allá de lo descrito en la Política de privacidad.</p>
@@ -67,8 +69,8 @@
 <h2>Financement et absence de conflits d'intérêts</h2>
 <table><tr><th>Élément</th><th>État</th></tr>
 <tr><td>Publicité</td><td>Aucune</td></tr>
-<tr><td>Analytique ou télémétrie</td><td>Aucune</td></tr>
-<tr><td>Vente ou cession de données</td><td>Inexistante : les données ne quittent pas l'appareil (voir Confidentialité)</td></tr>
+<tr><td>Analytique ou télémétrie</td><td>Uniquement une mesure agrégée des visites (Cloudflare Web Analytics, sans cookies)</td></tr>
+<tr><td>Vente ou cession de données</td><td>Inexistante : les données de l'app ne quittent pas l'appareil ; seules des données techniques agrégées de la visite sont enregistrées (voir Confidentialité)</td></tr>
 <tr><td>Comptes utilisateur ou paiements</td><td>Aucun</td></tr>
 <tr><td>Financement externe</td><td>Aucun ; les coûts d'hébergement statique sont à la charge du responsable</td></tr></table>
 <h2>Décisions techniques notables</h2>
@@ -84,6 +86,7 @@
 <li>Hébergement statique, pour servir les pages et ressources.</li>
 <li>CDN publics (jsDelivr, cdnjs, Hugging Face) pour les librairies et voix libres.</li>
 <li>Google Fonts pour les polices.</li>
+<li>Cloudflare Web Analytics : mesure agrégée et anonyme des visites, sans cookies ni données personnelles (voir Confidentialité).</li>
 <li>Google (traduction/voix) et fournisseurs d'IA, uniquement quand l'utilisateur demande la voix en ligne ou configure sa propre clé.</li>
 </ul>
 <p>Aucun de ces services ne reçoit de données personnelles depuis l'app au-delà de ce qui est décrit dans la Politique de confidentialité.</p>
@@ -95,8 +98,8 @@
 <h2>Funding and absence of conflicts of interest</h2>
 <table><tr><th>Item</th><th>Status</th></tr>
 <tr><td>Advertising</td><td>None</td></tr>
-<tr><td>Analytics or telemetry</td><td>None</td></tr>
-<tr><td>Sale or sharing of data</td><td>Non-existent: data never leaves the device (see Privacy)</td></tr>
+<tr><td>Analytics or telemetry</td><td>Only aggregated visit measurement (Cloudflare Web Analytics, cookie-free)</td></tr>
+<tr><td>Sale or sharing of data</td><td>Non-existent: app data never leaves the device; only aggregated technical visit data is recorded (see Privacy)</td></tr>
 <tr><td>User accounts or payments</td><td>None</td></tr>
 <tr><td>External funding</td><td>None; static hosting costs are borne by the owner</td></tr></table>
 <h2>Key technical decisions</h2>
@@ -112,6 +115,7 @@
 <li>Static hosting, to serve the pages and resources.</li>
 <li>Public CDNs (jsDelivr, cdnjs, Hugging Face) for libraries and free voices.</li>
 <li>Google Fonts for typography.</li>
+<li>Cloudflare Web Analytics: aggregated, anonymous visit measurement, with no cookies or personal data (see Privacy).</li>
 <li>Google (translation/voice) and AI providers, only when the user requests online voice or configures their own key.</li>
 </ul>
 <p>None of these services receives personal data from the app beyond what is described in the Privacy policy.</p>
