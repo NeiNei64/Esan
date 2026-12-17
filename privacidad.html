@@ -1,14 +1,45 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Privacidad · Erran</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1d36;background:#f3f4fb}h1,h2{color:#5146e5}a{color:#5146e5}code{background:#fff;padding:2px 5px;border-radius:6px;font-size:.9em}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3e5f3;padding:6px 10px;text-align:left;font-size:.95em}</style>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1d36;background:#f3f4fb}h1,h2{color:#5146e5}a{color:#5146e5}code{background:#fff;padding:2px 5px;border-radius:6px;font-size:.9em}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3e5f3;padding:6px 10px;text-align:left;font-size:.95em}#ll{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 1.5rem}#ll button{font:inherit;padding:6px 12px;border-radius:10px;border:1px solid #c9cbe8;background:#fff;cursor:pointer;color:#1b1d36}#ll button[aria-pressed=true]{background:#5146e5;color:#fff;border-color:#5146e5}section[hidden]{display:none}</style>
 </head><body>
-<h1>Política de privacidad</h1>
+<nav id="ll" aria-label="Hizkuntza / Idioma / Langue / Language"><button data-l="eu">Euskara</button><button data-l="es">Español</button><button data-l="fr">Français</button><button data-l="en">English</button></nav>
+<section data-l="eu"><h1>Pribatutasun-politika</h1>
+<p><em>Azken eguneratzea: 2026-12-17</em></p>
+<h2>Nor da erantzulea</h2>
+<p>Erran norberaren proiektu bat da, irabazi-asmorik gabea. Ez dago enpresarik atzean ez aplikazioaren zerbitzaririk: nabigatzailean erabat exekutatzen den aplikazio estatiko bat da (%100). Lege-orri hauek dira aplikazioari buruzko eskuragarri dagoen informazioa; ez da pertsonalizatutako arreta-kanalik eskaintzen.</p>
+<h2>Zein datu gordetzen diren eta non</h2>
+<p>App-ekin sortzen duzun informazio guztia (taulak, hitzak, argazkiak, ezarpenak) <strong>zure gailuan besterik ez</strong> da gordetzen, nabigatzailearen biltegian (localStorage, IndexedDB eta cache). Ez dago erabiltzaile-konturik, datu-baserik ez eta zure datuak jasotzen edo biltzen dituen zerbitzaririk. App-ak ezin ditu kanpotik atzitu, eta guk ere ez.</p>
+<table><tr><th>Datuak</th><th>Funtzioa</th></tr>
+<tr><td>Taulak, lekuak eta karteleta propioak</td><td>Zure komunikazio-konfigurazioa gordetzeko</td></tr>
+<tr><td>Karten argazkiak</td><td>Pertsonalizazioa; txikituta gordetzen dira zure gailuan</td></tr>
+<tr><td>Hitz pertsonalizatuak eta ezarpenak (hizkuntza, ahotsa, koloreak, letra)</td><td>Erabileraren hobespenak</td></tr>
+<tr><td>Gehien erabilitako piktogramak («Nire hitzak»)</td><td>Zure gailuan soilik, komunikazioa azkartzeko</td></tr>
+<tr><td>Kopia automatikoak (azken 7)</td><td>Ezustekez galdu ez zezan; zure gailuan soilik</td></tr>
+<tr><td>Ahots-API gakoak (zuk erabakitzen badituzu)</td><td>Aukeratzen duzun ahots-hornitzailearekin hitz egiteko; zure nabigatzailetik atera ezin izan ezik horra</td></tr></table>
+<h2>Zure gailutik irteten diren datuak (zuk eraginda soilik)</h2>
+<ul>
+<li><strong>Lineako ahotsa:</strong> «Baimendu ahotsa interneten» aktibatuta badago, eskaerazko esaldiak Googlera bidaltzen dira (itzulpen/ahots zerbitzua) audioa sortzeko. Esaldiaren testua bidaltzen da soilik.</li>
+<li><strong>AA-rekin ahotsa:</strong> zuk zeuk API gako bat sartzen duzun kasuan bakarrik (Gemini, OpenRouter, Groq edo bateragarri bat). Testua hornitzaile horri bidaltzen zaio, beraren pribatutasun-baldintzen arabera. App-ak ez du ezer gordetzen: audioa zure nabigatzailearen cachean gordetzen da.</li>
+<li><strong>Ahots-bilaketa:</strong> mikrofono botoia (🎙️) erabiltzen duzunean piktogramak bilatzeko ahotsaren bidez, app-ak mikrofono-baimena eskatzen du une horretan soilik. Audioa bilaketa transkribatzeko erabiltzen da eta ez da gordetzen. Nabigatzailearen arabera, ahots-ezagutza sistema berak edo nabigatzailearen hornitzaileak egin dezake.</li>
+<li><strong>Ahots eta irudi deskargak:</strong> nabigatzaileak ahots libreak (HiTZ/Aholab) eta piktogramak CDN publikoetatik deskargatzen ditu. Ez da datu pertsonalik bidaltzen eskaera horietan.</li>
+</ul>
+<h2>Zer EZ duen egiten</h2>
+<ul><li>Ez du cookie-rik erabiltzen.</li>
+<li>Ez du analitikarik, telemetriarik ez iragarkirik erabiltzen.</li>
+<li>Ez du profilik sortzen ez eta datuak hirugarrenekin partekatzen merkaturako.</li>
+<li>Ez du kamerarako ez kokapenerako sarbiderik eskatzen.</li></ul>
+<h2>Gailuaren baimenak</h2>
+<p>App-ak <strong>mikrofono-baimena</strong> soilik eskatzen du, eta ahots-bilaketa botoia (🎙️) sakatzen duzun unean besterik ez. Ukatu dezakezu: ahots-bilaketa desgaitu egingo da eta gainerako guztiak berdin funtzionatuko du. Ez dira beste baimenik eskatzen (kamera, kokapena, kontaktuak, jakinarazpenak).</p>
+<h2>Zure eskubideak</h2>
+<p>Erantzulearen zerbitzarietan daturik ez dagoenez eta tratamendurik ez dagoenez, ez dago gure aldeko datu pertsonalik eskuratu, zuzendu edo ezabatzeko. Zure datu lokal guztiak edozein unetan ezaba ditzakezu: nabigatzailetik (gunearen datuak ezabatu) edo app-etik bertatik (API gakoa ezabatu, kopiak berreskuratu edo baztertu). Ohiko galderen erantzunak orri hauetan daude.</p>
+<h2>Adingabeak eta pertsona zaurgarriak</h2>
+<p>Erran komunikazio laguntzaile gisa pentsatuta dago eta edonork erabil dezake. Aholkatzen da heldu batek edo laguntzaile batek konfiguratzea, batez ere API gakoak edo argazkiak sartzean.</p>
+<p><a href="./">← Erran-ra itzuli</a> · <a href="terminos.html">Baldintzak</a> · <a href="cookies.html">Cookieak</a> · <a href="transparencia.html">Gardentasuna</a> · <a href="licencias.html">Lizentziak</a></p></section>
+<section data-l="es"><h1>Política de privacidad</h1>
 <p><em>Última actualización: 17/12/2026</em></p>
-
 <h2>Quién es el responsable</h2>
-<p>La aplicación Erran es un proyecto personal sin ánimo de lucro. No existe una empresa detrás ni servidores propios de la app: es una aplicación 100% estática que se ejecuta íntegramente en tu navegador. Estas páginas legales constituyen la información disponible sobre la app; no se ofrece un canal de atención personalizada.</p>
-
+<p>Erran es un proyecto personal sin ánimo de lucro. No existe una empresa detrás ni servidores propios de la app: es una aplicación 100% estática que se ejecuta íntegramente en tu navegador. Estas páginas legales constituyen la información disponible sobre la app; no se ofrece un canal de atención personalizada.</p>
 <h2>Datos que se guardan y dónde</h2>
 <p>Toda la información que creas con la app (tableros, palabras, fotos, ajustes) se guarda <strong>únicamente en tu dispositivo</strong>, en el almacenamiento del navegador (localStorage, IndexedDB y caché). No hay cuentas de usuario, no hay base de datos y no hay ningún servidor que recoja o almacene tus datos. La app no puede acceder a ellos desde fuera y nosotros tampoco.</p>
 <table><tr><th>Dato</th><th>Función</th></tr>
@@ -18,7 +49,6 @@
 <tr><td>Pictogramas más usados («Mis palabras»)</td><td>Solo en tu dispositivo, para agilizar tu comunicación</td></tr>
 <tr><td>Copias automáticas (7 últimas)</td><td>Recuperación ante pérdidas; solo en tu dispositivo</td></tr>
 <tr><td>Claves API de voz (si tú decides ponerlas)</td><td>Hablar con el proveedor de voz que elijas; nunca salen de tu navegador salvo hacia ese proveedor</td></tr></table>
-
 <h2>Datos que salen de tu dispositivo (solo si tú lo provocas)</h2>
 <ul>
 <li><strong>Voz en línea:</strong> si activas «Permitir voz por internet», las frases que pides hablar se envían a Google (servicio de traducción/voz) para generar el audio. Se envía solo el texto de la frase.</li>
@@ -26,23 +56,91 @@
 <li><strong>Búsqueda por voz:</strong> si usas el botón del micrófono (🎙️) para buscar pictogramas hablando, la app solicita permiso de micrófono solo en ese momento. El audio se usa para transcribir tu búsqueda y no se guarda. Según el navegador, el reconocimiento de voz puede realizarlo el propio sistema o el proveedor del navegador.</li>
 <li><strong>Descarga de voces e imágenes:</strong> el navegador descarga las voces libres (HiTZ/Aholab) y los pictogramas desde CDN públicos. No se envían datos personales en esas peticiones.</li>
 </ul>
-
 <h2>Lo que esta app NO hace</h2>
-<ul>
-<li>No usa cookies.</li>
+<ul><li>No usa cookies.</li>
 <li>No usa analíticas, telemetría ni publicidad.</li>
 <li>No crea perfiles ni comparte datos con terceros con fines comerciales.</li>
-<li>No pide acceso a la cámara ni a la ubicación.</li>
-</ul>
-
+<li>No pide acceso a la cámara ni a la ubicación.</li></ul>
 <h2>Permisos del dispositivo</h2>
 <p>La app solo solicita <strong>permiso de micrófono</strong>, y únicamente cuando pulsas el botón de búsqueda por voz (🎙️). Puedes denegarlo: la búsqueda por voz quedará desactivada y todo lo demás funcionará igual. No se solicitan otros permisos del dispositivo (cámara, ubicación, contactos, notificaciones).</p>
-
 <h2>Tus derechos</h2>
 <p>Como no existe base de datos ni tratamiento en servidores del responsable, no hay datos personales que acceder, rectificar o suprimir de nuestro lado. Puedes eliminar todos tus datos locales en cualquier momento: desde el navegador (borrar datos del sitio) o desde la propia app (borrar clave API, restaurar o descartar copias). Las respuestas a las cuestiones más habituales están recogidas en estas páginas.</p>
-
 <h2>Menores y personas vulnerables</h2>
 <p>Erran está pensada como herramienta de comunicación aumentativa y puede usarla cualquier persona. Se recomienda que la configure un adulto o acompañante, especialmente al introducir claves API o fotos.</p>
-
-<p><a href="./">← Volver a Erran</a> · <a href="terminos.html">Términos</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparencia</a> · <a href="licencias.html">Licencias</a></p>
+<p><a href="./">← Volver a Erran</a> · <a href="terminos.html">Términos</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparencia</a> · <a href="licencias.html">Licencias</a></p></section>
+<section data-l="fr"><h1>Politique de confidentialité</h1>
+<p><em>Dernière mise à jour : 17/12/2026</em></p>
+<h2>Qui est le responsable</h2>
+<p>Erran est un projet personnel à but non lucratif. Il n'y a ni entreprise derrière ni serveurs propres à l'app : c'est une application 100% statique qui s'exécute entièrement dans votre navigateur. Ces pages légales constituent l'information disponible sur l'app ; aucun canal d'assistance personnalisée n'est proposé.</p>
+<h2>Données stockées et où</h2>
+<p>Toutes les informations que vous créez avec l'app (tableaux, mots, photos, réglages) sont stockées <strong>uniquement sur votre appareil</strong>, dans le stockage du navigateur (localStorage, IndexedDB et cache). Il n'y a ni comptes utilisateur, ni base de données, ni serveur qui collecte vos données. L'app ne peut pas y accéder de l'extérieur, et nous non plus.</p>
+<table><tr><th>Donnée</th><th>Fonction</th></tr>
+<tr><td>Tableaux, lieux et cartes personnelles</td><td>Conserver votre configuration de communication</td></tr>
+<tr><td>Photos des cartes</td><td>Personnalisation ; réduites et stockées sur votre appareil</td></tr>
+<tr><td>Mots personnalisés et réglages (langue, voix, couleurs, police)</td><td>Préférences d'utilisation</td></tr>
+<tr><td>Pictogrammes les plus utilisés (« Mes mots »)</td><td>Seulement sur votre appareil, pour accélérer votre communication</td></tr>
+<tr><td>Copies automatiques (7 dernières)</td><td>Recovery après perte ; uniquement sur votre appareil</td></tr>
+<tr><td>Clés API de voix (si vous décidez d'en mettre)</td><td>Parler avec le fournisseur de voix choisi ; elles ne quittent votre navigateur que vers ce fournisseur</td></tr></table>
+<h2>Données qui quittent votre appareil (uniquement à votre initiative)</h2>
+<ul>
+<li><strong>Voix en ligne :</strong> si vous activez « Autoriser la voix par internet », les phrases à énoncer sont envoyées à Google (service de traduction/voix) pour générer l'audio. Seul le texte de la phrase est envoyé.</li>
+<li><strong>Voix avec IA :</strong> uniquement si vous saisissez votre propre clé API d'un fournisseur (Gemini, OpenRouter, Groq ou autre compatible). Le texte est alors envoyé à ce fournisseur, selon ses conditions de confidentialité. L'app n'intermédie pas et ne stocke rien : l'audio est reçu et conservé uniquement dans le cache de votre navigateur.</li>
+<li><strong>Recherche vocale :</strong> si vous utilisez le bouton micro (🎙️) pour chercher des pictogrammes à la voix, l'app ne demande la permission du micro qu'à ce moment. L'audio sert à transcrire votre recherche et n'est pas conservé. Selon le navigateur, la reconnaissance vocale peut être effectuée par le système ou par le fournisseur du navigateur.</li>
+<li><strong>Téléchargement de voix et d'images :</strong> le navigateur télécharge les voix libres (HiTZ/Aholab) et les pictogrammes depuis des CDN publics. Aucune donnée personnelle n'est envoyée dans ces requêtes.</li>
+</ul>
+<h2>Ce que cette app ne fait pas</h2>
+<ul><li>Elle n'utilise pas de cookies.</li>
+<li>Elle n'utilise ni analytique, ni télémétrie, ni publicité.</li>
+<li>Elle ne crée pas de profils et ne partage pas de données avec des tiers à des fins commerciales.</li>
+<li>Elle ne demande ni accès à la caméra ni à la localisation.</li></ul>
+<h2>Autorisations de l'appareil</h2>
+<p>L'app ne demande que la <strong>permission du micro</strong>, et uniquement lorsque vous appuyez sur le bouton de recherche vocale (🎙️). Vous pouvez la refuser : la recherche vocale sera désactivée et tout le reste fonctionnera pareil. Aucune autre autorisation n'est demandée (caméra, localisation, contacts, notifications).</p>
+<h2>Vos droits</h2>
+<p>Comme il n'existe ni base de données ni traitement sur des serveurs du responsable, il n'y a pas de données personnelles à consulter, rectifier ou supprimer de notre côté. Vous pouvez supprimer toutes vos données locales à tout moment : depuis le navigateur (effacer les données du site) ou depuis l'app elle-même (supprimer la clé API, restaurer ou écarter les copies). Les réponses aux questions les plus fréquentes figurent dans ces pages.</p>
+<h2>Mineurs et personnes vulnérables</h2>
+<p>Erran est conçue comme outil de communication augmentative et peut être utilisée par tout le monde. Il est recommandé qu'un adulte ou un accompagnant la configure, en particulier pour saisir des clés API ou des photos.</p>
+<p><a href="./">← Retour à Erran</a> · <a href="terminos.html">Conditions</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparence</a> · <a href="licencias.html">Licences</a></p></section>
+<section data-l="en"><h1>Privacy policy</h1>
+<p><em>Last updated: 17/12/2026</em></p>
+<h2>Who is responsible</h2>
+<p>Erran is a non-profit personal project. There is no company behind it and no app-owned servers: it is a 100% static application that runs entirely in your browser. These legal pages constitute the information available about the app; no personalised support channel is offered.</p>
+<h2>What data is stored, and where</h2>
+<p>Everything you create with the app (boards, words, photos, settings) is stored <strong>only on your device</strong>, in browser storage (localStorage, IndexedDB and cache). There are no user accounts, no database and no server that collects or stores your data. The app cannot be accessed from outside, and neither can we.</p>
+<table><tr><th>Data</th><th>Purpose</th></tr>
+<tr><td>Boards, places and own cards</td><td>Saving your communication setup</td></tr>
+<tr><td>Card photos</td><td>Personalisation; downscaled and stored on your device</td></tr>
+<tr><td>Custom words and settings (language, voice, colours, font)</td><td>Usage preferences</td></tr>
+<tr><td>Most-used pictograms («My words»)</td><td>Only on your device, to speed up your communication</td></tr>
+<tr><td>Automatic backups (last 7)</td><td>Recovery from accidental loss; only on your device</td></tr>
+<tr><td>Voice API keys (only if you choose to add them)</td><td>Talking with the voice provider you choose; they never leave your browser except to that provider</td></tr></table>
+<h2>Data that leaves your device (only when you trigger it)</h2>
+<ul>
+<li><strong>Online voice:</strong> if you enable «Allow online voice», the sentences you ask to speak are sent to Google (translation/voice service) to generate the audio. Only the sentence text is sent.</li>
+<li><strong>Voice with AI:</strong> only if you enter your own API key for a provider (Gemini, OpenRouter, Groq or another compatible one). The text is then sent to that provider, under its own privacy terms. The app does not intermediate or store anything: the audio is received and kept only in your browser's cache.</li>
+<li><strong>Voice search:</strong> if you use the microphone button (🎙️) to search pictograms by speaking, the app asks for microphone permission only at that moment. The audio is used to transcribe your search and is not stored. Depending on the browser, speech recognition may be performed by the system itself or by the browser's provider.</li>
+<li><strong>Voice and image downloads:</strong> the browser downloads the free voices (HiTZ/Aholab) and the pictograms from public CDNs. No personal data is sent in those requests.</li>
+</ul>
+<h2>What this app does NOT do</h2>
+<ul><li>It does not use cookies.</li>
+<li>It uses no analytics, telemetry or advertising.</li>
+<li>It builds no profiles and shares no data with third parties for commercial purposes.</li>
+<li>It never asks for camera or location access.</li></ul>
+<h2>Device permissions</h2>
+<p>The app only requests <strong>microphone permission</strong>, and only when you press the voice-search button (🎙️). You can deny it: voice search will be disabled and everything else works the same. No other device permissions are requested (camera, location, contacts, notifications).</p>
+<h2>Your rights</h2>
+<p>As there is no database and no processing on the owner's servers, there are no personal data on our side to access, rectify or erase. You can delete all your local data at any time: from the browser (clear site data) or from the app itself (delete the API key, restore or discard backups). Answers to the most common questions are collected in these pages.</p>
+<h2>Minors and vulnerable people</h2>
+<p>Erran is designed as an augmentative communication tool and anyone can use it. It is recommended that an adult or carer sets it up, especially when entering API keys or photos.</p>
+<p><a href="./">← Back to Erran</a> · <a href="terminos.html">Terms</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparency</a> · <a href="licencias.html">Licenses</a></p></section>
+<script>(function(){var ok={eu:1,es:1,fr:1,en:1},l=null;try{var s=sessionStorage.getItem('legalL');if(ok[s])l=s}catch(e){}
+try{if(!l){var a=localStorage.getItem('diloL2');if(ok[a])l=a}}catch(e){}
+if(!l){var n=(navigator.language||'es').slice(0,2);l=ok[n]?n:'es'}
+var b=document.querySelectorAll('#ll button'),ss=document.querySelectorAll('[data-l]');
+function set(x){l=x;try{sessionStorage.setItem('legalL',x)}catch(e){}
+for(var i=0;i<ss.length;i++)ss[i].hidden=ss[i].getAttribute('data-l')!=x;
+for(var j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',String(b[j].getAttribute('data-l')==x));
+var h=document.querySelector('[data-l]:not([hidden]) h1');if(h)document.title=h.textContent+' · Erran';
+document.documentElement.lang=x}
+for(var k=0;k<b.length;k++)(function(btn){btn.onclick=function(){set(btn.getAttribute('data-l'))}})(b[k]);
+set(l)})();</script>
 </body></html>
