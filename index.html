@@ -433,7 +433,7 @@ const item=(t,id,img,n)=>{const b=chip('',()=>open_(id));b.className=now==id?'on
 const x=document.createElement('span');x.textContent=t;const c=document.createElement('small');c.textContent=n??'';b.append(x,c);return b};
 const head=t=>{const h=document.createElement('h3');h.textContent=t;return h};
 const groups={};boards.forEach(b=>(groups[nm(b,1)||'']??=[]).push(b));
-$('list').replaceChildren(item({eu:'🏠 Hasiera',es:'🏠 Principal',fr:'🏠 Accueil',en:'🏠 Home'}[L],null),head({eu:'Lekuak',es:'Lugares',fr:'Lieux',en:'Places'}[L]),
+$('list').replaceChildren(...(now?[item({eu:'◀ Hasiera',es:'◀ Principal',fr:'◀ Accueil',en:'◀ Home'}[L],null)]:[]),head({eu:'Lekuak',es:'Lugares',fr:'Lieux',en:'Places'}[L]),
 ...Object.entries(groups).flatMap(([g,l])=>[...(g?[head('🏫 '+g)]:[]),...l.map(b=>item((g?'↳ ':'')+nm(b),b.id,typeof b.cards[0]=='number'?b.cards[0]:null,b.cards.length))]));
 $('catl').replaceChildren(head({eu:'Kategoriak',es:'Categorías',fr:'Catégories',en:'Categories'}[L]),...LIB.map((g,n)=>[g,n,g.items.filter(x=>adult||!x[4])]).filter(a=>a[2].length)
 .sort((a,b)=>(a[0].n[0]=='Sin clasificar')-(b[0].n[0]=='Sin clasificar')||a[0].n[i].localeCompare(b[0].n[i],L)).map(([g,n,l])=>item((L=='en'&&g.n[3]||g.n[i]),'c:'+n,l[0][0],l.length+(extra[xkeyLib(g)]||[]).length)));
