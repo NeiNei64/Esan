@@ -7,7 +7,7 @@
 <p><em>Última actualización: 17/12/2026</em></p>
 
 <h2>Quién es el responsable</h2>
-<p>La aplicación Erran es un proyecto personal publicado de forma abierta en <a href="https://github.com/NeiNei64/Esan">GitHub (NeiNei64/Esan)</a>. No existe una empresa detrás, ni servidores propios de la app: es una aplicación 100% estática que se ejecuta íntegramente en tu navegador. Canal de contacto: las <em>issues</em> del repositorio de GitHub.</p>
+<p>La aplicación Erran es un proyecto personal publicado de forma abierta. No existe una empresa detrás ni servidores propios de la app: es una aplicación 100% estática que se ejecuta íntegramente en tu navegador. Para cualquier consulta, contacta con el responsable de la publicación.</p>
 
 <h2>Datos que se guardan y dónde</h2>
 <p>Toda la información que creas con la app (tableros, palabras, fotos, ajustes) se guarda <strong>únicamente en tu dispositivo</strong>, en el almacenamiento del navegador (localStorage, IndexedDB y caché). No hay cuentas de usuario, no hay base de datos y no hay ningún servidor que recoja o almacene tus datos. La app no puede acceder a ellos desde fuera y nosotros tampoco.</p>
@@ -23,6 +23,7 @@
 <ul>
 <li><strong>Voz en línea:</strong> si activas «Permitir voz por internet», las frases que pides hablar se envían a Google (servicio de traducción/voz) para generar el audio. Se envía solo el texto de la frase.</li>
 <li><strong>Voz con IA:</strong> solo si tú introduces tu propia clave API de un proveedor (Gemini, OpenRouter, Groq u otro compatible). En ese caso el texto se envía a ese proveedor, con sus condiciones de privacidad. La app no intermedia ni guarda nada: el audio se recibe y se guarda solo en la caché de tu navegador.</li>
+<li><strong>Búsqueda por voz:</strong> si usas el botón del micrófono (🎙️) para buscar pictogramas hablando, la app solicita permiso de micrófono solo en ese momento. El audio se usa para transcribir tu búsqueda y no se guarda. Según el navegador, el reconocimiento de voz puede realizarlo el propio sistema o el proveedor del navegador.</li>
 <li><strong>Descarga de voces e imágenes:</strong> el navegador descarga las voces libres (HiTZ/Aholab) y los pictogramas desde CDN públicos. No se envían datos personales en esas peticiones.</li>
 </ul>
 
@@ -31,11 +32,14 @@
 <li>No usa cookies.</li>
 <li>No usa analíticas, telemetría ni publicidad.</li>
 <li>No crea perfiles ni comparte datos con terceros con fines comerciales.</li>
-<li>No pide permisos del dispositivo (cámara, micrófono, ubicación).</li>
+<li>No pide acceso a la cámara ni a la ubicación.</li>
 </ul>
 
+<h2>Permisos del dispositivo</h2>
+<p>La app solo solicita <strong>permiso de micrófono</strong>, y únicamente cuando pulsas el botón de búsqueda por voz (🎙️). Puedes denegarlo: la búsqueda por voz quedará desactivada y todo lo demás funcionará igual. No se solicitan otros permisos del dispositivo (cámara, ubicación, contactos, notificaciones).</p>
+
 <h2>Tus derechos</h2>
-<p>Como no existe base de datos ni tratamiento en servidores del responsable, no hay datos personales que acceder, rectificar o suprimir de nuestro lado. Puedes eliminar todos tus datos locales en cualquier momento: desde el navegador (borrar datos del sitio) o desde la propia app (borrar clave API, restaurar o descartar copias). Si tienes dudas, escribe en el repositorio de GitHub.</p>
+<p>Como no existe base de datos ni tratamiento en servidores del responsable, no hay datos personales que acceder, rectificar o suprimir de nuestro lado. Puedes eliminar todos tus datos locales en cualquier momento: desde el navegador (borrar datos del sitio) o desde la propia app (borrar clave API, restaurar o descartar copias). Si tienes dudas, contacta con el responsable de la publicación.</p>
 
 <h2>Menores y personas vulnerables</h2>
 <p>Erran está pensada como herramienta de comunicación aumentativa y puede usarla cualquier persona. Se recomienda que la configure un adulto o acompañante, especialmente al introducir claves API o fotos.</p>
