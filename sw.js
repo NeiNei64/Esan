@@ -7,4 +7,4 @@ if(CDN.test(e.request.url))return e.respondWith(caches.open(/fonts\./.test(u.hos
 const r=await fetch(e.request);if(r.ok){let s=r.clone();if(s.redirected)s=new Response(await s.arrayBuffer(),{headers:s.headers});c.put(e.request,s).catch(()=>{})}return r}));
 if(u.origin!=location.origin)return;
 const img=u.pathname.includes('/img/'),net=()=>fetch(e.request).then(r=>{const k=r.clone();if(r.ok)caches.open(img?'esan-img':C).then(c=>c.put(e.request,k));return r});
-e.respondWith(img?caches.match(e.request).then(r=>r||net()):net().catch(()=>caches.match(e.request)))});
+e.respondWith(img?caches.match(e.request).then(r=>r||net()):net().catch(()=>caches.match(e.request,{ignoreSearch:true})))});

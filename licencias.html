@@ -120,7 +120,8 @@
 <li>Online voice services (Google, AI providers) are used with each user's own keys and terms, not under the app's licenses.</li>
 </ul>
 <p><a href="./">← Back to Erran</a> · <a href="privacidad.html">Privacy</a> · <a href="terminos.html">Terms</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparency</a></p></section>
-<script>(function(){var ok={eu:1,es:1,fr:1,en:1},l=null;try{var s=sessionStorage.getItem('legalL');if(ok[s])l=s}catch(e){}
+<script>(function(){var ok={eu:1,es:1,fr:1,en:1},l=null;try{var q=new URLSearchParams(location.search).get('l');if(ok[q])l=q}catch(e){}
+try{var s=sessionStorage.getItem('legalL');if(ok[s])l=s}catch(e){}
 try{if(!l){var a=localStorage.getItem('diloL2');if(ok[a])l=a}}catch(e){}
 if(!l){var n=(navigator.language||'es').slice(0,2);l=ok[n]?n:'es'}
 var b=document.querySelectorAll('#ll button'),ss=document.querySelectorAll('[data-l]');

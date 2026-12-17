@@ -162,6 +162,7 @@ const fixed=[];{const w=document.createTreeWalker(document.body,4);let n;while(n
 for(const el of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder']){const k=el.getAttribute(a);if(X[k])fixed.push(()=>el.setAttribute(a,tr(k)))}}
 const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let L=store('diloL2','eu'),cur=0,sent=[],photos=store('diloF',{}),conf=store('diloA',{prov:'gemini',all:{}}),editing=false,target,ctx;
+const legal=()=>document.querySelectorAll('a[href^="privacidad.html"],a[href^="terminos.html"],a[href^="cookies.html"],a[href^="transparencia.html"],a[href^="licencias.html"]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?l='+L);
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){msg('No se pudo guardar en este dispositivo.');return false}};
 const msg=t=>{(document.querySelector('dialog[open]')||document.body).append($('msg'));$('msg').textContent=tr(t);clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('msg').textContent='',6000)};
 const settings=p=>({...P[p],key:'',...conf.all[p],url:P[p].url||conf.all[p]?.url||''});
@@ -276,7 +277,7 @@ $('cats').replaceChildren(...cats.map((c,i)=>{const b=chip(L=='eu'?EUC[i]:L=='en
 $('board').replaceChildren(...cats[cur][3].split(',').map(x=>{const[e,es,fr]=x.split(' ');return tile(word([e,es,fr.replace('_',' '),cats[cur][2]]))}),...xtiles('h:'+cur));tabView();menu();library();mis()}
 $('say').onclick=()=>speak(sent.map(c=>c.w).join(' '));
 $('del').onclick=()=>{sent.pop();bar()};$('clr').onclick=()=>{sent=[];bar()};
-$('lang').onchange=e=>{L=e.target.value;sent=[];bar();put('diloL2',L);draw();warmUp()};
+$('lang').onchange=e=>{L=e.target.value;sent=[];bar();put('diloL2',L);draw();warmUp();legal()};
 $('edit').onclick=()=>{editing=!editing;if(editing)msg('Toca una tarjeta para editarla. En tus tableros también puedes arrastrarla.');draw()};
 function form(){const p=$('prov').value,c=settings(p);for(const k of['key','url','model','voice'])$(k).value=c[k];$('note').textContent=tr(c.note);$('url').readOnly=p!='custom'}
 const read=()=>{const p=$('prov').value;conf.all[p]={key:$('key').value.trim(),url:P[p].url||$('url').value.trim(),model:$('model').value.trim(),voice:$('voice').value.trim()};const ok=put('diloA',conf);order();return ok};
@@ -480,7 +481,7 @@ if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('say').click()}
 else if(e.key=='Backspace'&&!typing){e.preventDefault();$('del').click()}
 else if(e.key=='Escape'){if($('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false);$('menu').focus()}else if(editing)$('edit').click()}});
 try{navigator.storage?.persist?.()}catch(e){}
-draw();warmUp();rove();setTimeout(()=>snapshot(),1500);
+draw();warmUp();rove();legal();setTimeout(()=>snapshot(),1500);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snapshot()});
 if('serviceWorker'in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
