@@ -1,4 +1,4 @@
-const C='erran-v18',F=['./','index.html','data.js','manifest.json','icon-192.png','icon-512.png','privacidad.html','terminos.html','cookies.html','transparencia.html','licencias.html'],
+const C='erran-v19',F=['./','index.html','data.js','manifest.json','icon-192.png','icon-512.png','privacidad.html','terminos.html','cookies.html','transparencia.html','licencias.html'],
 CDN=/^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^erran-v\d+$/.test(k)&&k!=C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
