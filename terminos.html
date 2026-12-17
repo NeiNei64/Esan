@@ -94,14 +94,15 @@
 <p><a href="./">← Back to Erran</a> · <a href="privacidad.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="transparencia.html">Transparency</a> · <a href="licencias.html">Licenses</a></p></section>
 <script>(function(){var ok={eu:1,es:1,fr:1,en:1},l=null;try{var q=new URLSearchParams(location.search).get('l');if(ok[q])l=q}catch(e){}
 try{var s=sessionStorage.getItem('legalL');if(ok[s])l=s}catch(e){}
-try{if(!l){var a=localStorage.getItem('diloL2');if(ok[a])l=a}}catch(e){}
+try{if(!l){var a=localStorage.getItem('diloL2');try{a=JSON.parse(a)}catch(e){}if(ok[a])l=a}}catch(e){}
 if(!l){var n=(navigator.language||'es').slice(0,2);l=ok[n]?n:'es'}
-var b=document.querySelectorAll('#ll button'),ss=document.querySelectorAll('[data-l]');
+var b=document.querySelectorAll('#ll button'),ss=document.querySelectorAll('[data-l]'),pn=document.querySelectorAll('a[href^="privacidad.html"],a[href^="terminos.html"],a[href^="cookies.html"],a[href^="transparencia.html"],a[href^="licencias.html"]');
 function set(x){l=x;
 for(var i=0;i<ss.length;i++)ss[i].hidden=ss[i].getAttribute('data-l')!=x;
 for(var j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',String(b[j].getAttribute('data-l')==x));
 var h=document.querySelector('[data-l]:not([hidden]) h1');if(h)document.title=h.textContent+' · Erran';
-document.documentElement.lang=x}
+document.documentElement.lang=x;
+for(var m=0;m<pn.length;m++)pn[m].href=pn[m].getAttribute('href').split('?')[0]+'?l='+x}
 for(var k=0;k<b.length;k++)(function(btn){btn.onclick=function(){try{sessionStorage.setItem('legalL',btn.getAttribute('data-l'))}catch(e){}set(btn.getAttribute('data-l'))}})(b[k]);
 set(l)})();</script>
 </body></html>
