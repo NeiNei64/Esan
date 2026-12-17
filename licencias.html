@@ -125,11 +125,11 @@ try{var s=sessionStorage.getItem('legalL');if(ok[s])l=s}catch(e){}
 try{if(!l){var a=localStorage.getItem('diloL2');if(ok[a])l=a}}catch(e){}
 if(!l){var n=(navigator.language||'es').slice(0,2);l=ok[n]?n:'es'}
 var b=document.querySelectorAll('#ll button'),ss=document.querySelectorAll('[data-l]');
-function set(x){l=x;try{sessionStorage.setItem('legalL',x)}catch(e){}
+function set(x){l=x;
 for(var i=0;i<ss.length;i++)ss[i].hidden=ss[i].getAttribute('data-l')!=x;
 for(var j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',String(b[j].getAttribute('data-l')==x));
 var h=document.querySelector('[data-l]:not([hidden]) h1');if(h)document.title=h.textContent+' · Erran';
 document.documentElement.lang=x}
-for(var k=0;k<b.length;k++)(function(btn){btn.onclick=function(){set(btn.getAttribute('data-l'))}})(b[k]);
+for(var k=0;k<b.length;k++)(function(btn){btn.onclick=function(){try{sessionStorage.setItem('legalL',btn.getAttribute('data-l'))}catch(e){}set(btn.getAttribute('data-l'))}})(b[k]);
 set(l)})();</script>
 </body></html>
