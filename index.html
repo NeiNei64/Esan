@@ -69,6 +69,7 @@ header{gap:6px;margin-bottom:6px;justify-content:flex-end;flex-wrap:wrap}header 
 .grid{gap:6px}.tile{border-radius:14px;padding:3px;gap:2px;border-bottom-width:4px}}
 #mic{min-width:48px;padding:8px 10px}#abc{margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
 #abc button{min-height:38px;min-width:0;padding:4px 0;font-size:15px;text-align:center}#abc .x{grid-column:1/-1;background:var(--acc);color:#fff;border:0;font-weight:800}
+body.abc #list,body.abc #catl,body.abc #newp{display:none}
 #instb{flex:1;background:var(--acc);color:#fff;border:0;font-weight:800}
 </style></head><body>
 <a class="skip" href="#core">Ir a los pictogramas</a><a class="skip" href="#list">Ir a los tableros</a>
@@ -367,16 +368,17 @@ $('libh').textContent=(q?'🔍 '+$('q').value:(L=='en'&&g.n[3]||g.n[i]))+' ('+(o
 $('lib').replaceChildren(...own.map(tile),...list.slice(0,q?300:list.length).map(x=>tile({id:'a'+x[0],n:x[0],w:lw(x),c:'#5146e5'})),...(q?[]:xtiles(xkeyLib(g))))}
 $('q').oninput=()=>{document.body.classList.toggle('searching',!!$('q').value.trim());library();window.scrollTo?.(0,0)};
 $('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};
-{const az=$('abc');
+{const az=$('abc'),abcv=v=>{az.hidden=v;document.body.classList.toggle('abc',!v)};
 az.replaceChildren(...[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].map(l=>chip(l,()=>{$('q').value+=l;$('q').oninput()})),
-chip('✕ ABC',()=>{$('q').value='';$('q').oninput();az.hidden=true}));
+chip('⌫',()=>{$('q').value=$('q').value.slice(0,-1);$('q').oninput()}),
+chip('✕ ABC',()=>{$('q').value='';$('q').oninput();abcv(true)}));
 az.lastChild.className='x';
-$('q').addEventListener('focus',()=>az.hidden=false);
-$('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('q').value.trim()&&!$('q').matches(':focus'))az.hidden=true},300))}
+$('q').addEventListener('focus',()=>abcv(false));
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('q').value.trim()&&!$('q').matches(':focus'))abcv(true)},300))}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 if(SR)$('mic').onclick=()=>{if(rec){rec.stop();return}
 rec=new SR();rec.lang={eu:'eu-ES',es:'es-ES',fr:'fr-FR',en:'en-US'}[L];rec.interimResults=!1;
-rec.onresult=e=>{$('q').value=e.results[0][0].transcript.trim();$('q').oninput();$('abc').hidden=false};
+rec.onresult=e=>{$('q').value=e.results[0][0].transcript.trim();$('q').oninput();$('abc').hidden=false;document.body.classList.add('abc')};
 rec.onend=()=>{rec=null};
 rec.onerror=()=>msg('No se ha oído bien.');
 try{rec.start()}catch(e){rec=null}};
