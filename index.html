@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src https:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src https:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:light;--bg:#f3f4fb;--card:#fff;--ink:#1b1d36;--mute:#e3e5f3;--acc:#5146e5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1020;--card:#1b1d33;--ink:#f2f2fb;--mute:#2c2f4d;--acc:#655bf0}}
@@ -71,7 +71,7 @@ header{gap:6px;margin-bottom:6px;justify-content:flex-end;flex-wrap:wrap}header 
 #abc button{min-height:38px;min-width:0;padding:4px 0;font-size:15px;text-align:center}#abc .x{grid-column:1/-1;background:var(--acc);color:#fff;border:0;font-weight:800}
 body.abc #list,body.abc #catl,body.abc #newp{display:none}
 #instb{flex:1;background:var(--acc);color:#fff;border:0;font-weight:800}
-</style></head><body>
+</style><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"in-ee61259be20d4d998dbee55c3a741e3a"}'></script></head><body>
 <a class="skip" href="#core">Ir a los pictogramas</a><a class="skip" href="#list">Ir a los tableros</a>
 <aside id="nav"><button id="navx" aria-label="Cerrar">✕</button><b class="brand">Erran</b><input id="q" type="search" aria-label="Bilatu / Buscar" placeholder="🔍 Bilatu / Buscar"><button id="mic" aria-label="Buscar hablando">🎙️</button><div id="abc" hidden class="row"></div><div id="list"></div><button id="newp">＋ Nuevo tablero</button><div id="catl"></div></aside>
 <div id="shade"></div>
